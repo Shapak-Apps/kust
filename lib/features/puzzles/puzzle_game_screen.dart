@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter/material.dart';
+import 'package:kust/core/storage/app_storage.dart';
+import 'package:kust/core/settings.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:kust/core/storage/puzzle_progress_store.dart';
@@ -300,6 +302,7 @@ class _PuzzleGameScreenState extends State<PuzzleGameScreen> {
     await write();
     if (widget.progress == null) unawaited(AchievementTracker.puzzleDone());
     if (!mounted) return;
+    setState(() {}); // the goal line under the coach counts this one
     final after = _recorder.load();
     if (!levelJustWoven(_levelPuzzles, before, after)) return;
     await Future<void>.delayed(wait);
@@ -398,6 +401,14 @@ class _PuzzleGameScreenState extends State<PuzzleGameScreen> {
   String get _coachTip {
     final puzzle = _puzzle;
     if (puzzle == null) return '';
+    // Solved: how far today's puzzle goal has come.
+    if (_solved && AppStorage.isReady) {
+      final goal = AppSettings.instance.puzzleGoal.value;
+      final done = PuzzleProgressStore.instance.solvedOn(DateTime.now());
+      return done >= goal
+          ? context.t.puzzleGoalDone
+          : context.t.puzzleGoalProgress(done, goal);
+    }
     return coachTip(
       mood: _coachMood,
       theme: puzzle.theme,

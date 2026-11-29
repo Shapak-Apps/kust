@@ -694,5 +694,16 @@
   "onlineFriendsOnly": "Вызывать можно только друзей",
   "onlineOfferDraw": "Предложить ничью?",
   "onlineOfferDrawSub": "{name} может принять или отклонить.",
-  "onlineDrawOffered": "{name} предлагает ничью"
+  "onlineDrawOffered": "{name} предлагает ничью",
+  "onlineLatency": "Пинг: {ms} мс",
+  "onbGoalTitle": "Сколько задач в день?",
+  "onbGoalSub": "Выберите цель на день. Понемногу каждый день лучше, чем много раз в неделю.",
+  "goalCasual": "Легко",
+  "goalRegular": "Обычно",
+  "goalSerious": "Серьёзно",
+  "goalIntense": "Интенсивно",
+  "puzzleGoal": "Цель по задачам",
+  "puzzleGoalToday": "Сегодня",
+  "puzzleGoalDone": "На сегодня всё!",
+  "puzzleGoalProgress": "Цель по задачам: {done}/{goal}"
 }

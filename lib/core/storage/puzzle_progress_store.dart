@@ -125,13 +125,30 @@ class PuzzleProgressStore implements PuzzleProgressRecorder {
         ? {...current.revealed, puzzle.id}
         : current.revealed;
 
+    // Puzzles solved today, for the daily goal: each one counts once.
+    final day = _dayOf(DateTime.now());
+    var today = solvedOn(DateTime.now());
+    if (solved && !current.solved.contains(puzzle.id)) today++;
+
     await _box.put(_key, {
+      'day': day,
+      'today': today,
       'solved': nowSolved.toList(),
       'revealed': nowRevealed.toList(),
       'attempted': attempted.toList(),
       'rating': rating,
       'highest': highest,
     });
+  }
+
+  static String _dayOf(DateTime d) => '${d.year}-${d.month}-${d.day}';
+
+  /// How many puzzles were solved for the first time on [now]'s day.
+  int solvedOn(DateTime now) {
+    final raw = _box.get(_key);
+    if (raw is! Map || raw['day'] != _dayOf(now)) return 0;
+    final n = raw['today'];
+    return n is int ? n : 0;
   }
 
   /// The progress as stored, to send to the account; null before any.
@@ -152,6 +169,7 @@ class PuzzleProgressStore implements PuzzleProgressRecorder {
   /// either count; the account's rating wins.
   Future<void> merge(Map<String, dynamic> account) async {
     final here = load();
+    final raw = _box.get(_key);
     final rating = account['rating'];
     final highest = account['highest'];
     await _box.put(_key, {
@@ -160,6 +178,8 @@ class PuzzleProgressStore implements PuzzleProgressRecorder {
       'attempted': {...here.attempted, ..._ids(account['attempted'])}.toList(),
       'rating': rating is int ? rating : here.rating,
       'highest': math.max(here.highest, highest is int ? highest : 0),
+      if (raw is Map) 'day': raw['day'],
+      if (raw is Map) 'today': raw['today'],
     });
   }
 

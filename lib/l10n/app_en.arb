@@ -1355,5 +1355,34 @@
         "type": "String"
       }
     }
+  },
+  "onlineLatency": "Ping: {ms} ms",
+  "@onlineLatency": {
+    "description": "Tooltip on the connection bars: the round trip to the server.",
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "onbGoalTitle": "How many puzzles a day?",
+  "onbGoalSub": "Pick a daily goal. A few every day beats many once a week.",
+  "goalCasual": "Casual",
+  "goalRegular": "Regular",
+  "goalSerious": "Serious",
+  "goalIntense": "Intense",
+  "puzzleGoal": "Puzzle goal",
+  "puzzleGoalToday": "Today",
+  "puzzleGoalDone": "Done for today!",
+  "puzzleGoalProgress": "Puzzle goal: {done}/{goal}",
+  "@puzzleGoalProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
   }
 }

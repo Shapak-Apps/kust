@@ -762,7 +762,7 @@ class AppL10nTk extends AppL10n {
   }
 
   @override
-  String get themeFork => 'Çatal';
+  String get themeFork => 'Wilka';
 
   @override
   String get themePin => 'Baglanma';
@@ -780,7 +780,7 @@ class AppL10nTk extends AppL10n {
   String get loomMate2 => 'Şahmat 2';
 
   @override
-  String get loomForks => 'Çatallar';
+  String get loomForks => 'Wilkalar';
 
   @override
   String get loomPins => 'Baglanmalar';
@@ -806,7 +806,7 @@ class AppL10nTk extends AppL10n {
   String get statRating => 'REÝTING';
 
   @override
-  String get statKnots => 'DÜWÜNLER';
+  String get statKnots => 'MESELELER';
 
   @override
   String get statBest => 'IŇ GOWY';
@@ -875,15 +875,15 @@ class AppL10nTk extends AppL10n {
 
   @override
   String get coachMateIn2 =>
-      'Iki göçümde şahmat edip bilersiňizmi?\nŞah ýa-da güýçli haýbat bilen başlaň.\nŞahmata iki göçüm. Haýsysy birinji?';
+      'Iki göçümde şahmat edip bilersiňizmi?\nKüşt ýa-da güýçli haýbat bilen başlaň.\nŞahmata iki göçüm. Haýsysy birinji?';
 
   @override
   String get coachMateIn3 =>
-      'Üç göçümde şahmat. Mejbur edýän göçümler hakda pikir ediň.\nÖň şahlar, soň şanyň nirä gidýändigine seret.';
+      'Üç göçümde şahmat. Mejbur edýän göçümler hakda pikir ediň.\nÖň küştler, soň şanyň nirä gidýändigine seret.';
 
   @override
   String get coachFork =>
-      'Bir wagtyň özünde iki çöpe hüjüm edýän göçümi tapyň.\nÇatal görýärsiňizmi?\nBir çöp, iki nyşan. Ol nirä düşýär?';
+      'Bir wagtyň özünde iki çöpe hüjüm edýän göçümi tapyň.\nWilka görýärsiňizmi?\nBir çöp, iki nyşan. Ol nirä düşýär?';
 
   @override
   String get coachPin =>
@@ -895,11 +895,11 @@ class AppL10nTk extends AppL10n {
 
   @override
   String get coachGeneric =>
-      'Ilki şahlary, alyşlary we haýbatlary gözläň.\nNäme goragsyz? Howlukmaň.\nIň gowy göçüm adatça mejbur edýär.';
+      'Ilki küştleri, alyşlary we haýbatlary gözläň.\nNäme goragsyz? Howlukmaň.\nIň gowy göçüm adatça mejbur edýär.';
 
   @override
   String get coachWrong =>
-      'Ýakyn, ýöne däl. Başga göçüm synanyşyň.\nBu däl. Şahlar we alyşlar hakda pikir ediň.\nHm, ýene seredip görüň. Siz edip bilersiňiz!\nMuňa garşydaş sypýar. Başga näme bar?';
+      'Ýakyn, ýöne däl. Başga göçüm synanyşyň.\nBu däl. Küştler we alyşlar hakda pikir ediň.\nHm, ýene seredip görüň. Siz edip bilersiňiz!\nMuňa garşydaş sypýar. Başga näme bar?';
 
   @override
   String get coachCorrect =>
@@ -911,7 +911,7 @@ class AppL10nTk extends AppL10n {
 
   @override
   String get coachDaily =>
-      'Mesele gününi hiç haçan geçirmäň!\nIlki şahlary, alyşlary we haýbatlary gözläň.\nGünde bir mesele erbet göçümleri daşlaşdyrýar.\nHowlukmaň: iň gowy göçüm adatça mejbur edýär.';
+      'Mesele gününi hiç haçan geçirmäň!\nIlki küştleri, alyşlary we haýbatlary gözläň.\nGünde bir mesele erbet göçümleri daşlaşdyrýar.\nHowlukmaň: iň gowy göçüm adatça mejbur edýär.';
 
   @override
   String achEarnedOf(int earned, int total) {
@@ -1312,16 +1312,16 @@ class AppL10nTk extends AppL10n {
   String get taskBestCapture => 'Iň gymmat çöpi alyň';
 
   @override
-  String get taskCheck => 'Şah beriň';
+  String get taskCheck => 'Küşt beriň';
 
   @override
   String get taskMate => 'Bir göçümde şahmat ediň';
 
   @override
-  String get taskEscape => 'Şahyňyza şah berildi. Ondan çykyň.';
+  String get taskEscape => 'Şaňyza küşt berildi. Ondan çykyň.';
 
   @override
-  String get taskEscapeCapture => 'Hüjüm edýän çöpi alyp, şahdan çykyň';
+  String get taskEscapeCapture => 'Hüjüm edýän çöpi alyp, küştden çykyň';
 
   @override
   String get taskCastleKing =>
@@ -1387,11 +1387,11 @@ class AppL10nTk extends AppL10n {
       'Çöpleriň bahasy bar: peşka 1, at 3, pil 3, gala 5, wezir 9. Has gymmat çöpi almak artykmaçlyk berýär. Hemişe iň gymmat çöpi almagy gözläň.';
 
   @override
-  String get lessonCheckTitle => 'Şah';
+  String get lessonCheckTitle => 'Küşt';
 
   @override
   String get lessonCheckIntro =>
-      'Şa hüjüm astynda bolsa, oňa şah diýilýär. Derrew şahdan çykmaly: şany süýşüriň, hüjümi ýapyň ýa-da hüjüm edýän çöpi alyň.';
+      'Şa hüjüm astynda bolsa, oňa küşt diýilýär. Derrew küştden çykmaly: şany süýşüriň, hüjümi ýapyň ýa-da hüjüm edýän çöpi alyň.';
 
   @override
   String get lessonSpecialTitle => 'Aýratyn göçümler';
@@ -1405,7 +1405,7 @@ class AppL10nTk extends AppL10n {
 
   @override
   String get lessonMateIntro =>
-      'Şahmat – çykyp bolmaýan şah: oýun gutarýar we siz ýeňýärsiňiz. Garşydaşyň göçümi ýok, ýöne şah ýok bolsa, bu pat – deňe deň. Ýeňip barýarkaňyz, pat etmekden gaça duruň.';
+      'Şahmat – çykyp bolmaýan küşt: oýun gutarýar we siz ýeňýärsiňiz. Garşydaşyň göçümi ýok, ýöne küşt ýok bolsa, bu pat – deňe deň. Ýeňip barýarkaňyz, pat etmekden gaça duruň.';
 
   @override
   String get lessonFirstMatesTitle => 'Ilkinji şahmatlaryňyz';
@@ -1424,7 +1424,7 @@ class AppL10nTk extends AppL10n {
   String get campRulesTitle => 'Düzgünler';
 
   @override
-  String get campRulesSub => 'Almak, şah we aýratyn göçümler';
+  String get campRulesSub => 'Almak, küşt we aýratyn göçümler';
 
   @override
   String get campMateTitle => 'Şahmat';
@@ -1558,34 +1558,34 @@ class AppL10nTk extends AppL10n {
   String get sendErrorReport => 'Ýalňyşlyk hasabatyny iber';
 
   @override
-  String get taskFork => 'Çatal: bir göçümde iki çöpe hüjüm ediň';
+  String get taskFork => 'Wilka: bir göçümde iki çöpe hüjüm ediň';
 
   @override
   String get taskPin => 'Çöpi öz şasyna baglaň';
 
   @override
-  String get taskSkewer => 'Şaha şah beriň we arkasyndaky çöpi utuň';
+  String get taskSkewer => 'Şaha küşt beriň we arkasyndaky çöpi utuň';
 
   @override
-  String get lessonForkTitle => 'Çatal';
+  String get lessonForkTitle => 'Wilka';
 
   @override
   String get lessonForkIntro =>
-      'Çatal bir wagtda iki çöpe hüjüm edýär. Garşydaş diňe birini halas edip bilýär, beýlekisini siz alýarsyňyz. Atlar çatalyň ussatlary.';
+      'Wilka bir wagtda iki çöpe hüjüm edýär. Garşydaş diňe birini halas edip bilýär, beýlekisini siz alýarsyňyz. Atlar wilkanyň ussatlary.';
 
   @override
   String get lessonPinTitle => 'Baglama';
 
   @override
   String get lessonPinIntro =>
-      'Baglanan çöp ýöräp bilmeýär, sebäbi arkasyndaky şa şah astynda galar. Çöpi baglaň, soň ony utmak üçin oňa ýene hüjüm ediň.';
+      'Baglanan çöp ýöräp bilmeýär, sebäbi arkasyndaky şa küşt astynda galar. Çöpi baglaň, soň ony utmak üçin oňa ýene hüjüm ediň.';
 
   @override
   String get lessonSkewerTitle => 'Şiş';
 
   @override
   String get lessonSkewerIntro =>
-      'Şiş tersine baglama: şaha şah berýärsiňiz, ol çetleşmeli bolýar, siz bolsa arkasyndaky çöpi alýarsyňyz.';
+      'Şiş tersine baglama: şaha küşt berýärsiňiz, ol çetleşmeli bolýar, siz bolsa arkasyndaky çöpi alýarsyňyz.';
 
   @override
   String get lessonPatternsTitle => 'Şahmat nagyşlary';
@@ -1664,7 +1664,7 @@ class AppL10nTk extends AppL10n {
   String get logOut => 'Çyk';
 
   @override
-  String get logOutTitle => 'Profilden çykmalymy?';
+  String get logOutTitle => 'Ulgamdan çykmalymy?';
 
   @override
   String get logOutSub =>
@@ -2365,5 +2365,43 @@ class AppL10nTk extends AppL10n {
   @override
   String onlineDrawOffered(String name) {
     return '$name deňe deň teklip edýär';
+  }
+
+  @override
+  String onlineLatency(int ms) {
+    return 'Ping: $ms ms';
+  }
+
+  @override
+  String get onbGoalTitle => 'Günde näçe mesele?';
+
+  @override
+  String get onbGoalSub =>
+      'Günlük maksat saýlaň. Her gün azdan, hepdede bir köpden gowy.';
+
+  @override
+  String get goalCasual => 'Ýeňil';
+
+  @override
+  String get goalRegular => 'Adaty';
+
+  @override
+  String get goalSerious => 'Çynlakaý';
+
+  @override
+  String get goalIntense => 'Güýçli';
+
+  @override
+  String get puzzleGoal => 'Mesele maksady';
+
+  @override
+  String get puzzleGoalToday => 'Şu gün';
+
+  @override
+  String get puzzleGoalDone => 'Şu günlük boldy!';
+
+  @override
+  String puzzleGoalProgress(int done, int goal) {
+    return 'Mesele maksady: $done/$goal';
   }
 }

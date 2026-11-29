@@ -39,6 +39,9 @@ class AppSettings {
   /// the phone.
   final ValueNotifier<String?> language = ValueNotifier(null);
 
+  /// Puzzles to solve each day, picked in onboarding (3, 5, 10 or 15).
+  final ValueNotifier<int> puzzleGoal = ValueNotifier(5);
+
   SharedPreferences? _prefs;
 
   Future<void> load() async {
@@ -57,6 +60,7 @@ class AppSettings {
     castleOnRook.value = prefs.getBool('castle_on_rook') ?? false;
     premoves.value = prefs.getBool('premoves_enabled') ?? true;
     botChat.value = prefs.getBool('bot_chat') ?? true;
+    puzzleGoal.value = prefs.getInt('puzzle_goal') ?? 5;
     _apply();
   }
 
@@ -104,6 +108,11 @@ class AppSettings {
   Future<void> setPremoves(bool value) async {
     premoves.value = value;
     await _prefs?.setBool('premoves_enabled', value);
+  }
+
+  Future<void> setPuzzleGoal(int value) async {
+    puzzleGoal.value = value;
+    await _prefs?.setInt('puzzle_goal', value);
   }
 
   Future<void> setBotChat(bool value) async {

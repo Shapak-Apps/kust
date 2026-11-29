@@ -51,9 +51,7 @@ class _OfflineInsetHostState extends State<OfflineInsetHost> {
   /// What the strip says while it slides away after coming back online.
   ConnectionStatus _shown = ConnectionStatus.offline;
 
-  static final _boards = RegExp(
-    r'^/(game|online/|puzzle/|review/|history/)',
-  );
+  static final _boards = RegExp(r'^/(game|online/|puzzle/|review/|history/)');
 
   @override
   Widget build(BuildContext context) {

@@ -98,9 +98,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('How strong are you?'), findsOneWidget);
 
-      await tester.ensureVisible(find.text('Advanced'));
-      await tester.tap(find.text('Advanced'));
+      await tester.tap(find.text('Intermediate'));
       await tester.pump();
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      // Last, the daily puzzle goal.
+      expect(find.text('Regular'), findsOneWidget);
       expect(find.text('Start playing'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -120,6 +123,8 @@ void main() {
       await toLevels(tester);
       await tester.tap(find.text('Beginner'));
       await tester.pump();
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
       expect(find.text('Start the first lesson'), findsOneWidget);
     });
 
