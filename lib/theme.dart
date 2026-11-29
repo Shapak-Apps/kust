@@ -61,6 +61,23 @@ ThemeData _build(KustTokens k, Brightness brightness) {
         side: BorderSide(color: k.line),
       ),
     ),
+    // Tap a flag, the signal bars or a move rating to see what it means.
+    tooltipTheme: TooltipThemeData(
+      decoration: ShapeDecoration(
+        color: k.ink,
+        shape: RoundedSuperellipseBorder(
+          borderRadius: BorderRadius.circular(KustSpace.rMedium),
+        ),
+      ),
+      textStyle: k.body.copyWith(
+        color: k.bg,
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      verticalOffset: 18,
+      showDuration: const Duration(seconds: 2),
+    ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: k.ink,

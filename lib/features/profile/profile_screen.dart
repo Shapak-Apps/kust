@@ -18,6 +18,7 @@ import 'package:kust/features/achievements/achievements.dart';
 import 'package:kust/features/achievements/achievements_screen.dart';
 import 'package:kust/features/history/history_screen.dart';
 import 'package:kust/core/storage/app_storage.dart';
+import 'package:kust/features/auth/auth_support.dart';
 import 'package:kust/l10n/app_locale.dart';
 import 'package:kust/ui/country_flag.dart';
 import 'package:kust/ui/felt_header.dart';
@@ -119,7 +120,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             style: KustButtonStyle.secondary,
             onTap: () {
               Navigator.of(sheet).pop();
-              context.push('/register');
+              context.push(withNext('/register', '/onboarding?step=name'));
             },
           ),
         ],
@@ -774,7 +775,9 @@ class _AccountCard extends StatelessWidget {
                       child: KustButton(
                         label: t.createAccount,
                         height: 46,
-                        onTap: () => context.push('/register'),
+                        onTap: () => context.push(
+                          withNext('/register', '/onboarding?step=name'),
+                        ),
                       ),
                     ),
                     const SizedBox(width: 10),

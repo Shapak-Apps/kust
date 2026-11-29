@@ -35,7 +35,13 @@ class _Server {
           );
         }
         if (msg['type'] == 'ping' && server.answerPing) {
-          socket.add(jsonEncode({'type': 'pong'}));
+          // The app pings right after hello: the test may have closed
+          // this socket by the time the pong goes.
+          try {
+            socket.add(jsonEncode({'type': 'pong'}));
+          } on StateError {
+            // closed
+          }
         }
       });
     });

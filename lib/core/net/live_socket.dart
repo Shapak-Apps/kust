@@ -26,7 +26,9 @@ class LiveSocket {
     required this.url,
     required this.tokenProvider,
     SocketConnector? connector,
-    this.pingEvery = const Duration(seconds: 25),
+    // Often enough that a dead link (a VPN switched off, a network change)
+    // is noticed within seconds, not a minute.
+    this.pingEvery = const Duration(seconds: 5),
     this.initialBackoff = const Duration(seconds: 1),
     this.maxBackoff = const Duration(seconds: 30),
     this.connectTimeout = const Duration(seconds: 10),
@@ -47,6 +49,8 @@ class LiveSocket {
 
   final StreamController<LiveEvent> _events = StreamController.broadcast();
   final ValueNotifier<LiveState> _state = ValueNotifier(LiveState.idle);
+  final ValueNotifier<int?> _latency = ValueNotifier(null);
+  DateTime? _pingSent;
   final Random _random = Random();
 
   WebSocketChannel? _channel;
@@ -61,6 +65,9 @@ class LiveSocket {
   Stream<LiveEvent> get events => _events.stream;
 
   ValueListenable<LiveState> get state => _state;
+
+  /// The last ping's round trip in milliseconds, null until one came back.
+  ValueListenable<int?> get latency => _latency;
 
   void connect() {
     if (_wanted || _disposed) return;
@@ -90,6 +97,7 @@ class LiveSocket {
     await close();
     await _events.close();
     _state.dispose();
+    _latency.dispose();
   }
 
   Future<void> _open() async {
@@ -144,10 +152,19 @@ class LiveSocket {
     if (type is! String) return;
     final data = decoded['data'];
     final payload = data is Map<String, dynamic> ? data : <String, dynamic>{};
-    if (type == 'pong') return;
+    if (type == 'pong') {
+      final sent = _pingSent;
+      if (sent != null) {
+        _latency.value = DateTime.now().difference(sent).inMilliseconds;
+      }
+      return;
+    }
     if (type == 'hello') {
       _attempt = 0;
       _setState(LiveState.connected);
+      // A first ping at once, so the latency shows without waiting a beat.
+      final channel = _channel;
+      if (channel != null) _beat(channel);
     }
     if (!_events.isClosed) _events.add(LiveEvent(type, payload));
   }
@@ -155,12 +172,15 @@ class LiveSocket {
   void _beat(WebSocketChannel channel) {
     if (_channel != channel) return;
     final silent = DateTime.now().difference(_lastSeen);
-    if (silent > pingEvery * 2) {
+    // Pings go every beat, so silence past two and a half beats is a link
+    // that died without closing.
+    if (silent > pingEvery * 2.5) {
       _lost(channel);
       return;
     }
     try {
       channel.sink.add(jsonEncode({'type': 'ping'}));
+      _pingSent = DateTime.now();
     } catch (_) {
       _lost(channel);
     }
@@ -199,6 +219,7 @@ class LiveSocket {
 
   void _setState(LiveState value) {
     if (_disposed || _state.value == value) return;
+    if (value != LiveState.connected) _latency.value = null;
     _state.value = value;
   }
 }

@@ -71,6 +71,10 @@ class _OnlineGameScreenState extends ConsumerState<OnlineGameScreen> {
   bool _seenLive = false;
   StreamSubscription<OnlineGame>? _sub;
 
+  /// Asks the server for the game now and then while it is played: a move
+  /// lost on a dying link still arrives within seconds.
+  Timer? _poll;
+
   String get _me => _repo.me ?? '';
   bool get _iAmWhite => _game?.white == _me;
 
@@ -83,6 +87,9 @@ class _OnlineGameScreenState extends ConsumerState<OnlineGameScreen> {
       if (g.id == widget.gameId) _show(g);
     });
     LiveSocket.instance.state.addListener(_onLink);
+    _poll = Timer.periodic(const Duration(seconds: 6), (_) {
+      if (_game?.active ?? false) _load();
+    });
     _load();
   }
 
@@ -100,6 +107,7 @@ class _OnlineGameScreenState extends ConsumerState<OnlineGameScreen> {
   void dispose() {
     LiveSocket.instance.state.removeListener(_onLink);
     _sub?.cancel();
+    _poll?.cancel();
     final chess = _chess;
     chess.onOnlineMove = null;
     chess.onOnlineFlag = null;
@@ -695,28 +703,44 @@ class _SignalState extends State<_Signal> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final k = context.k;
-    return ValueListenableBuilder<LiveState>(
-      valueListenable: LiveSocket.instance.state,
-      builder: (context, state, _) {
+    final socket = LiveSocket.instance;
+    return ListenableBuilder(
+      listenable: Listenable.merge([socket.state, socket.latency]),
+      builder: (context, _) {
+        final state = socket.state.value;
+        final ms = socket.latency.value;
         final trying = state == LiveState.connecting;
         if (trying && !_c.isAnimating) _c.repeat();
         if (!trying && _c.isAnimating) _c.stop();
-        return Semantics(
-          label: state == LiveState.connected
-              ? context.t.onlineConnection
-              : context.t.onlineReconnecting,
+        final message = state != LiveState.connected
+            ? context.t.onlineReconnecting
+            : ms == null
+            ? context.t.onlineConnection
+            : context.t.onlineLatency(ms);
+        return Tooltip(
+          message: message,
+          triggerMode: TooltipTriggerMode.tap,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: AnimatedBuilder(
               animation: _c,
               builder: (_, _) {
                 final lit = switch (state) {
-                  LiveState.connected => 4,
+                  // Bars from the round trip: a slow link shows as one.
+                  LiveState.connected =>
+                    ms == null || ms < 200
+                        ? 4
+                        : ms < 400
+                        ? 3
+                        : ms < 800
+                        ? 2
+                        : 1,
                   LiveState.connecting => 1 + (_c.value * 4).floor() % 4,
                   LiveState.idle => 1,
                 };
                 final on = switch (state) {
-                  LiveState.connected => k.success,
+                  LiveState.connected =>
+                    ms != null && ms >= 800 ? KustTokens.gold : k.success,
                   LiveState.connecting => KustTokens.gold,
                   LiveState.idle => k.danger,
                 };

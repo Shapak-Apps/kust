@@ -2369,4 +2369,42 @@ class AppL10nRu extends AppL10n {
   String onlineDrawOffered(String name) {
     return '$name предлагает ничью';
   }
+
+  @override
+  String onlineLatency(int ms) {
+    return 'Пинг: $ms мс';
+  }
+
+  @override
+  String get onbGoalTitle => 'Сколько задач в день?';
+
+  @override
+  String get onbGoalSub =>
+      'Выберите цель на день. Понемногу каждый день лучше, чем много раз в неделю.';
+
+  @override
+  String get goalCasual => 'Легко';
+
+  @override
+  String get goalRegular => 'Обычно';
+
+  @override
+  String get goalSerious => 'Серьёзно';
+
+  @override
+  String get goalIntense => 'Интенсивно';
+
+  @override
+  String get puzzleGoal => 'Цель по задачам';
+
+  @override
+  String get puzzleGoalToday => 'Сегодня';
+
+  @override
+  String get puzzleGoalDone => 'На сегодня всё!';
+
+  @override
+  String puzzleGoalProgress(int done, int goal) {
+    return 'Цель по задачам: $done/$goal';
+  }
 }

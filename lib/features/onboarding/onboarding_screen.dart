@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:kust/core/net/auth_service.dart';
 import 'package:kust/core/net/server_config.dart';
+import 'package:kust/core/settings.dart';
 import 'package:kust/core/storage/app_storage.dart';
 import 'package:kust/core/storage/player_rating_store.dart';
 import 'package:kust/features/auth/auth_support.dart';
@@ -38,6 +39,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool _forward = true;
   bool _finishing = false;
   OnboardingLevel? _level;
+  int _goal = 5;
   final _name = TextEditingController();
   final _username = TextEditingController();
 
@@ -101,6 +103,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       if (_signedIn) await pushLocalProfile(AuthService.instance);
     }
     final prefs = await SharedPreferences.getInstance();
+    // A new account, like a first run, is welcomed on Play.
+    await prefs.remove('welcome_modal_shown');
+    await AppSettings.instance.setPuzzleGoal(_goal);
     await completeOnboarding(
       prefs: prefs,
       ratingStore: PlayerRatingStore.instance,
@@ -185,26 +190,38 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ],
               ],
             ),
-            _ => _StepPage(
+            2 => _StepPage(
               step: 2,
               onBack: () => _goTo(1),
               title: t.onbHowStrong,
               subtitle: t.onbHowStrongSub,
-              button: _level == OnboardingLevel.beginner
-                  ? t.onbStartLesson
-                  : t.onbStartPlaying,
-              onButton: _level == null || _finishing ? null : _finish,
-              onSkip: _finishing
-                  ? null
-                  : () {
-                      setState(() => _level = null);
-                      _finish();
-                    },
+              button: t.cont,
+              onButton: _level == null ? null : () => _goTo(3),
+              onSkip: () {
+                setState(() => _level = null);
+                _goTo(3);
+              },
               above: _LevelNote(level: _level),
               children: [
                 _LevelGrid(
                   selected: _level,
                   onSelect: (level) => setState(() => _level = level),
+                ),
+              ],
+            ),
+            _ => _StepPage(
+              step: 3,
+              onBack: () => _goTo(2),
+              title: t.onbGoalTitle,
+              subtitle: t.onbGoalSub,
+              button: _level == OnboardingLevel.beginner
+                  ? t.onbStartLesson
+                  : t.onbStartPlaying,
+              onButton: _finishing ? null : _finish,
+              children: [
+                _GoalPicker(
+                  selected: _goal,
+                  onSelect: (goal) => setState(() => _goal = goal),
                 ),
               ],
             ),
@@ -353,7 +370,7 @@ class _StepPage extends StatelessWidget {
     this.above,
   });
 
-  static const int _steps = 2;
+  static const int _steps = 3;
 
   final int step;
   final VoidCallback onBack;
@@ -709,6 +726,80 @@ class _LevelTile extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The daily puzzle goal: four tiles, the number of puzzles over its name.
+class _GoalPicker extends StatelessWidget {
+  const _GoalPicker({required this.selected, required this.onSelect});
+
+  final int selected;
+  final ValueChanged<int> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final k = context.k;
+    final t = context.t;
+    const gold = KustTokens.gold;
+    final goals = [
+      (3, t.goalCasual),
+      (5, t.goalRegular),
+      (10, t.goalSerious),
+      (15, t.goalIntense),
+    ];
+    return Row(
+      children: [
+        for (final (i, (n, name)) in goals.indexed) ...[
+          if (i > 0) const SizedBox(width: 10),
+          Expanded(
+            child: Semantics(
+              button: true,
+              selected: n == selected,
+              label: '$n, $name',
+              excludeSemantics: true,
+              child: Pressable(
+                onTap: () => onSelect(n),
+                haptic: true,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 160),
+                  height: 104,
+                  decoration: squircle(
+                    20,
+                    color: n == selected
+                        ? gold.withValues(alpha: 0.12)
+                        : k.surface,
+                    side: BorderSide(
+                      color: n == selected ? gold : k.line,
+                      width: n == selected ? 2 : 1,
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('$n', style: k.display.copyWith(fontSize: 32)),
+                      const SizedBox(height: 4),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            name,
+                            maxLines: 1,
+                            style: k.caption.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

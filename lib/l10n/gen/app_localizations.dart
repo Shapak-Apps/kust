@@ -4268,6 +4268,72 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'{name} offers a draw'**
   String onlineDrawOffered(String name);
+
+  /// Tooltip on the connection bars: the round trip to the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Ping: {ms} ms'**
+  String onlineLatency(int ms);
+
+  /// No description provided for @onbGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How many puzzles a day?'**
+  String get onbGoalTitle;
+
+  /// No description provided for @onbGoalSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a daily goal. A few every day beats many once a week.'**
+  String get onbGoalSub;
+
+  /// No description provided for @goalCasual.
+  ///
+  /// In en, this message translates to:
+  /// **'Casual'**
+  String get goalCasual;
+
+  /// No description provided for @goalRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String get goalRegular;
+
+  /// No description provided for @goalSerious.
+  ///
+  /// In en, this message translates to:
+  /// **'Serious'**
+  String get goalSerious;
+
+  /// No description provided for @goalIntense.
+  ///
+  /// In en, this message translates to:
+  /// **'Intense'**
+  String get goalIntense;
+
+  /// No description provided for @puzzleGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle goal'**
+  String get puzzleGoal;
+
+  /// No description provided for @puzzleGoalToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get puzzleGoalToday;
+
+  /// No description provided for @puzzleGoalDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done for today!'**
+  String get puzzleGoalDone;
+
+  /// No description provided for @puzzleGoalProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle goal: {done}/{goal}'**
+  String puzzleGoalProgress(int done, int goal);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

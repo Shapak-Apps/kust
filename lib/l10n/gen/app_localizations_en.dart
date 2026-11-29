@@ -2359,4 +2359,42 @@ class AppL10nEn extends AppL10n {
   String onlineDrawOffered(String name) {
     return '$name offers a draw';
   }
+
+  @override
+  String onlineLatency(int ms) {
+    return 'Ping: $ms ms';
+  }
+
+  @override
+  String get onbGoalTitle => 'How many puzzles a day?';
+
+  @override
+  String get onbGoalSub =>
+      'Pick a daily goal. A few every day beats many once a week.';
+
+  @override
+  String get goalCasual => 'Casual';
+
+  @override
+  String get goalRegular => 'Regular';
+
+  @override
+  String get goalSerious => 'Serious';
+
+  @override
+  String get goalIntense => 'Intense';
+
+  @override
+  String get puzzleGoal => 'Puzzle goal';
+
+  @override
+  String get puzzleGoalToday => 'Today';
+
+  @override
+  String get puzzleGoalDone => 'Done for today!';
+
+  @override
+  String puzzleGoalProgress(int done, int goal) {
+    return 'Puzzle goal: $done/$goal';
+  }
 }
