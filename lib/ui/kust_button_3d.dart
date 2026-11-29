@@ -31,8 +31,9 @@ class KustButton3D extends StatefulWidget {
   static const dark = (
     top: Color(0xFF45403B),
     face: Color(0xFF3A3632),
-    // Darker than the page, so the lip shows.
-    lip: Color(0xFF0F0E0D),
+    // A deeper shade of the face, as the gold and green lips are, not a
+    // black shadow.
+    lip: Color(0xFF292623),
     ink: Color(0xFFF2F0EA),
   );
 

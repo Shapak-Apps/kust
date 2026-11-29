@@ -694,5 +694,16 @@
   "onlineFriendsOnly": "Diňe dostlaryňyzy çagyryp bilersiňiz",
   "onlineOfferDraw": "Deňe deň teklip edilsinmi?",
   "onlineOfferDrawSub": "{name} kabul edip ýa-da ret edip biler.",
-  "onlineDrawOffered": "{name} deňe deň teklip edýär"
+  "onlineDrawOffered": "{name} deňe deň teklip edýär",
+  "onlineLatency": "Ping: {ms} ms",
+  "onbGoalTitle": "Günde näçe mesele?",
+  "onbGoalSub": "Günlük maksat saýlaň. Her gün azdan, hepdede bir köpden gowy.",
+  "goalCasual": "Ýeňil",
+  "goalRegular": "Adaty",
+  "goalSerious": "Çynlakaý",
+  "goalIntense": "Güýçli",
+  "puzzleGoal": "Mesele maksady",
+  "puzzleGoalToday": "Şu gün",
+  "puzzleGoalDone": "Şu günlük boldy!",
+  "puzzleGoalProgress": "Mesele maksady: {done}/{goal}"
 }

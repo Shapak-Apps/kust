@@ -221,13 +221,24 @@ function drawFlat(name, shape, seed) {
   ctx.stroke(path);
   ctx.restore();
 
-  if (shape.eye) {
-    const [cx, cy, r] = shape.eye;
+  // The knight's eye and nostril; the bishop's slit, drawn as a line.
+  for (const [cx, cy, r] of shape.dots || []) {
     toShape();
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.fillStyle = s.eye;
     ctx.fill();
+  }
+  if (shape.slit) {
+    const [x1, y1, x2, y2, width] = shape.slit;
+    toShape();
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = s.eye;
+    ctx.stroke();
   }
   toShape();
   ctx.lineWidth = 0.62;

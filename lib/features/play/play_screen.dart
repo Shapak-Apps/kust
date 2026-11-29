@@ -21,6 +21,9 @@ import 'package:kust/features/play/pick_time_modal.dart';
 import 'package:kust/features/play/play_mode_modal.dart';
 import 'package:kust/features/players/notifications_screen.dart';
 import 'package:kust/features/puzzles/daily_card.dart';
+import 'package:kust/features/auth/auth_support.dart';
+import 'package:kust/core/storage/puzzle_progress_store.dart';
+import 'package:kust/core/settings.dart';
 import 'package:kust/ui/kust_button.dart';
 import 'package:kust/ui/kust_button_3d.dart';
 import 'package:kust/ui/kust_controls.dart';
@@ -250,6 +253,10 @@ class _PlayScreenState extends State<PlayScreen> {
                     padding: EdgeInsets.fromLTRB(20, 24, 20, 0),
                     sliver: SliverToBoxAdapter(child: DailyPuzzleCard()),
                   ),
+                  const SliverPadding(
+                    padding: EdgeInsets.fromLTRB(20, 12, 20, 0),
+                    sliver: SliverToBoxAdapter(child: _PuzzleGoalCard()),
+                  ),
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
@@ -298,8 +305,14 @@ class _PlayScreenState extends State<PlayScreen> {
                               ? context.t.createAccount
                               : context.t.profile,
                           child: Pressable(
-                            onTap: () =>
-                                context.push(guest ? '/register' : '/profile'),
+                            onTap: () => context.push(
+                              guest
+                                  ? withNext(
+                                      '/register',
+                                      '/onboarding?step=name',
+                                    )
+                                  : '/profile',
+                            ),
                             child: PlayerAvatar(
                               name: guest ? null : name,
                               photo: guest
@@ -588,6 +601,99 @@ class _HeroCard extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Today's puzzle goal: a ring filling as puzzles are solved, "3/5" in it,
+/// and a word on how the day goes. Opens Puzzles.
+class _PuzzleGoalCard extends StatelessWidget {
+  const _PuzzleGoalCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final k = context.k;
+    final t = context.t;
+    final store = PuzzleProgressStore.instance;
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        store.listenable(),
+        AppSettings.instance.puzzleGoal,
+      ]),
+      builder: (context, _) {
+        final goal = AppSettings.instance.puzzleGoal.value;
+        final done = store.solvedOn(DateTime.now());
+        final reached = done >= goal;
+        return Semantics(
+          button: true,
+          label: '${t.puzzleGoal}, $done/$goal',
+          excludeSemantics: true,
+          child: Pressable(
+            onTap: () => context.go('/puzzles'),
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
+              decoration: squircle(
+                KustSpace.rCard,
+                color: k.surface,
+                side: BorderSide(color: reached ? k.success : k.line),
+              ),
+              child: Row(
+                children: [
+                  SizedBox.square(
+                    dimension: 52,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        CircularProgressIndicator(
+                          value: (done / goal).clamp(0.0, 1.0),
+                          strokeWidth: 5,
+                          strokeCap: StrokeCap.round,
+                          color: k.success,
+                          backgroundColor: k.line,
+                        ),
+                        Center(
+                          child: reached
+                              ? Icon(Icons.check_rounded, color: k.success)
+                              : Text(
+                                  '$done/$goal',
+                                  style: k.body.copyWith(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w800,
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures(),
+                                    ],
+                                  ),
+                                ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          t.puzzleGoal,
+                          style: k.body.copyWith(fontWeight: FontWeight.w800),
+                        ),
+                        Text(
+                          reached ? t.puzzleGoalDone : t.puzzleGoalToday,
+                          style: k.caption.copyWith(
+                            color: reached ? k.success : k.muted,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right_rounded, color: k.muted),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

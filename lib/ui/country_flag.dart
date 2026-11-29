@@ -14,17 +14,21 @@ class CountryFlag extends StatelessWidget {
   final double height;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: kCountries[code],
-    image: true,
-    child: ClipRSuperellipse(
-      borderRadius: BorderRadius.circular(height * 0.12),
-      child: Image.asset(
-        flagAsset(code),
-        height: height,
-        fit: BoxFit.contain,
-        filterQuality: FilterQuality.medium,
-        errorBuilder: (_, _, _) => SizedBox(height: height),
+  Widget build(BuildContext context) => Tooltip(
+    message: kCountries[code] ?? code,
+    triggerMode: TooltipTriggerMode.tap,
+    child: Semantics(
+      label: kCountries[code],
+      image: true,
+      child: ClipRSuperellipse(
+        borderRadius: BorderRadius.circular(height * 0.12),
+        child: Image.asset(
+          flagAsset(code),
+          height: height,
+          fit: BoxFit.contain,
+          filterQuality: FilterQuality.medium,
+          errorBuilder: (_, _, _) => SizedBox(height: height),
+        ),
       ),
     ),
   );

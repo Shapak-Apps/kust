@@ -105,4 +105,14 @@ void main() {
     expect(store.load().solved, isEmpty);
     expect(store.toMap(), isNull);
   });
+
+  test('the daily goal counts each puzzle solved today once', () async {
+    await store.recordMistake(_a);
+    expect(store.solvedOn(DateTime.now()), 0);
+    await store.recordSolved(_a, clean: false);
+    await store.recordSolved(_a, clean: false);
+    await store.recordSolved(_b, clean: true);
+    expect(store.solvedOn(DateTime.now()), 2);
+    expect(store.solvedOn(DateTime.now().add(const Duration(days: 1))), 0);
+  });
 }
