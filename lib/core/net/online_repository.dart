@@ -26,7 +26,11 @@ class OnlineGame {
     required this.reason,
     required this.clockOffset,
     this.drawOffer,
+    this.serverNow,
   });
+
+  /// When the server read this, to tell an older copy from a newer one.
+  final DateTime? serverNow;
 
   /// Who offers a draw now (username), if anyone.
   final String? drawOffer;
@@ -57,6 +61,16 @@ class OnlineGame {
   bool get pending => status == 'pending';
   bool get active => status == 'active';
   bool get over => !pending && !active;
+
+  /// Read before [shown], the copy on screen: moves never go away and an
+  /// ended game never restarts.
+  bool olderThan(OnlineGame shown) {
+    final read = serverNow, seen = shown.serverNow;
+    return moves.length < shown.moves.length ||
+        (shown.over && !over) ||
+        (read != null && seen != null && read.isBefore(seen));
+  }
+
   bool get whiteToMove => moves.length.isEven;
 
   String opponentOf(String me) => me == white ? black : white;
@@ -102,6 +116,7 @@ class OnlineGame {
       result: json['result'] as String?,
       reason: json['reason'] as String?,
       drawOffer: json['draw_offer'] as String?,
+      serverNow: serverNow,
       clockOffset: serverNow == null
           ? Duration.zero
           : serverNow.difference(DateTime.now()),

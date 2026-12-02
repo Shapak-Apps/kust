@@ -8,8 +8,10 @@ import 'package:kust/core/error_log.dart';
 import 'package:kust/core/net/api_client.dart';
 import 'package:kust/core/net/auth_service.dart';
 import 'package:kust/core/net/chat_repository.dart';
+import 'package:kust/core/net/live_socket.dart';
 import 'package:kust/core/net/players_repository.dart';
 import 'package:kust/l10n/app_locale.dart';
+import 'package:kust/ui/in_app_notice.dart';
 
 /// Phone notifications (Firebase Cloud Messaging) for a verified player:
 /// friend requests and accepted ones, even with the app closed. The phone
@@ -69,9 +71,28 @@ class PushService {
         // In the app: no banner from the system, so the bell updates.
         FirebaseMessaging.onMessage.listen((m) {
           unawaited(PlayersRepository.instance.refreshIncoming());
-          if (m.data['type'] == 'chat_message') {
+          final type = m.data['type'];
+          if (type == 'chat_message') {
             unawaited(ChatRepository.instance.refreshUnread());
           }
+          // Challenges and messages come over the live link when it is up,
+          // and show from there; friends only come here.
+          final live =
+              LiveSocket.instance.state.value == LiveState.connected &&
+              (type == 'challenge' || type == 'chat_message');
+          final title = m.notification?.title;
+          if (live ||
+              title == null ||
+              m.data['username'] == ChatRepository.instance.openWith) {
+            return;
+          }
+          showInAppNotice(
+            InAppNotice(
+              title: title,
+              body: m.notification?.body,
+              onTap: () => _open(m),
+            ),
+          );
         });
         FirebaseMessaging.onMessageOpenedApp.listen(_open);
         final first = await messaging.getInitialMessage();

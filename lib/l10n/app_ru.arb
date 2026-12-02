@@ -705,5 +705,7 @@
   "puzzleGoal": "Цель по задачам",
   "puzzleGoalToday": "Сегодня",
   "puzzleGoalDone": "На сегодня всё!",
-  "puzzleGoalProgress": "Цель по задачам: {done}/{goal}"
+  "puzzleGoalProgress": "Цель по задачам: {done}/{goal}",
+  "onlineDrawDeclined": "{name} отклоняет ничью",
+  "friendsNow": "Теперь вы друзья"
 }

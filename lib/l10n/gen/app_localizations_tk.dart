@@ -2404,4 +2404,12 @@ class AppL10nTk extends AppL10n {
   String puzzleGoalProgress(int done, int goal) {
     return 'Mesele maksady: $done/$goal';
   }
+
+  @override
+  String onlineDrawDeclined(String name) {
+    return '$name deňe deňi ret etdi';
+  }
+
+  @override
+  String get friendsNow => 'Indi siz dost';
 }
