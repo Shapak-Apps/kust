@@ -2397,4 +2397,12 @@ class AppL10nEn extends AppL10n {
   String puzzleGoalProgress(int done, int goal) {
     return 'Puzzle goal: $done/$goal';
   }
+
+  @override
+  String onlineDrawDeclined(String name) {
+    return '$name declined the draw';
+  }
+
+  @override
+  String get friendsNow => 'You\'re now friends';
 }

@@ -4334,6 +4334,18 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Puzzle goal: {done}/{goal}'**
   String puzzleGoalProgress(int done, int goal);
+
+  /// No description provided for @onlineDrawDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} declined the draw'**
+  String onlineDrawDeclined(String name);
+
+  /// No description provided for @friendsNow.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re now friends'**
+  String get friendsNow;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

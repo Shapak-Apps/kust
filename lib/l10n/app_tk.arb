@@ -705,5 +705,7 @@
   "puzzleGoal": "Mesele maksady",
   "puzzleGoalToday": "Şu gün",
   "puzzleGoalDone": "Şu günlük boldy!",
-  "puzzleGoalProgress": "Mesele maksady: {done}/{goal}"
+  "puzzleGoalProgress": "Mesele maksady: {done}/{goal}",
+  "onlineDrawDeclined": "{name} deňe deňi ret etdi",
+  "friendsNow": "Indi siz dost"
 }

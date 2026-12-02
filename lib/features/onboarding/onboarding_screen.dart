@@ -264,7 +264,11 @@ class _Welcome extends StatelessWidget {
     final size = MediaQuery.sizeOf(context);
     final accounts = ServerConfig.enabled;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      // Gold to the bottom edge, with no dark band behind the gesture bar.
+      value: SystemUiOverlayStyle.dark.copyWith(
+        systemNavigationBarColor: Colors.transparent,
+        systemNavigationBarContrastEnforced: false,
+      ),
       child: Material(
         color: KustTokens.gold,
         child: Stack(
@@ -288,20 +292,18 @@ class _Welcome extends StatelessWidget {
             Positioned(
               left: 24,
               right: 24,
-              bottom: 0,
-              child: SafeArea(
-                top: false,
-                minimum: const EdgeInsets.only(bottom: 16),
-                child: _WelcomeButton(
-                  label: t.onbGetStarted,
-                  filled: true,
-                  // With a server, the way in is an account (or skip).
-                  onTap: accounts
-                      ? () => context.push(
-                          withNext('/register', '/onboarding?step=name'),
-                        )
-                      : onGuest,
-                ),
+              // Clear of the gesture bar by as much as the other screens'
+              // buttons: some phones report an inset that only just fits.
+              bottom: MediaQuery.paddingOf(context).bottom + 16,
+              child: _WelcomeButton(
+                label: t.onbGetStarted,
+                filled: true,
+                // With a server, the way in is an account (or skip).
+                onTap: accounts
+                    ? () => context.push(
+                        withNext('/register', '/onboarding?step=name'),
+                      )
+                    : onGuest,
               ),
             ),
           ],
