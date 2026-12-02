@@ -28,6 +28,7 @@ import 'package:kust/features/game/chess/chess_engine.dart';
 import 'package:kust/features/game/chess/openings.dart';
 import 'package:kust/features/game/chess/sound_service.dart';
 import 'package:kust/router.dart';
+import 'package:kust/ui/in_app_notice.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -100,31 +101,48 @@ void _startServerLink() {
   PlayerRatingStore.instance.listenable().addListener(_syncRating);
   ProfileSync.instance.start();
   OnlineRepository.instance.changes.listen(_announceChallenge);
+  ChatRepository.instance.changes.listen(_announceMessage);
+  // A friend request sent, accepted or ended by the other player.
+  LiveSocket.instance.events.listen((e) {
+    if (e.type == 'friends') {
+      unawaited(PlayersRepository.instance.refreshIncoming());
+    }
+  });
   unawaited(AuthService.instance.restore());
 }
 
 final Set<int> _announced = {};
 
 /// A challenge arriving while the app is open: the phone shows no banner
-/// then, so the app does, with a button to open it.
+/// then, so the app does; a tap opens it.
 void _announceChallenge(OnlineGame g) {
   final online = OnlineRepository.instance;
   if (!g.pending || g.challenger == online.me || !_announced.add(g.id)) return;
-  final t = AppText.now;
-  HapticFeedback.mediumImpact();
-  appMessenger.currentState
-    ?..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 8),
-        content: Text(t.onlineInvite(g.challenger)),
-        action: SnackBarAction(
-          label: t.onlineOpen,
-          onPressed: () => PushService.instance.router?.push('/online/${g.id}'),
-        ),
-      ),
-    );
+  showInAppNotice(
+    InAppNotice(
+      title: AppText.now.onlineInvite(g.challenger),
+      onTap: () => PushService.instance.router?.push('/online/${g.id}'),
+    ),
+  );
+}
+
+/// A message arriving while the app is open, unless its chat is on screen.
+void _announceMessage(LiveEvent e) {
+  final chat = ChatRepository.instance;
+  final from = e.data['from'];
+  if (e.type != 'chat_message' ||
+      from is! String ||
+      e.data['to'] != chat.me ||
+      from == chat.openWith) {
+    return;
+  }
+  showInAppNotice(
+    InAppNotice(
+      title: from,
+      body: e.data['body'] as String?,
+      onTap: () => PushService.instance.router?.push('/chat/$from'),
+    ),
+  );
 }
 
 bool _sendingRating = false;

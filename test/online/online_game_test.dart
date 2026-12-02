@@ -38,6 +38,23 @@ Map<String, dynamic> _game({
 };
 
 void main() {
+  test('an older copy of the game is told from a newer one', () {
+    final mate = OnlineGame.fromJson(
+      _game(status: 'finished', moves: ['e2e4', 'e7e5'], result: 'black')
+        ..['server_now'] = '2030-01-01T00:00:05Z',
+    );
+    final before = OnlineGame.fromJson(
+      _game(moves: ['e2e4'])..['server_now'] = '2030-01-01T00:00:01Z',
+    );
+    expect(before.olderThan(mate), isTrue);
+    expect(mate.olderThan(before), isFalse);
+    // Same moves, game still on, read earlier: older too.
+    final early = OnlineGame.fromJson(
+      _game(moves: ['e2e4', 'e7e5'])..['server_now'] = '2020-01-01T00:00:00Z',
+    );
+    expect(early.olderThan(mate), isTrue);
+  });
+
   late FakeAdapter adapter;
   late OnlineRepository repo;
   late Map<String, dynamic> current;

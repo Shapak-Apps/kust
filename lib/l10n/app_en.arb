@@ -1384,5 +1384,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "onlineDrawDeclined": "{name} declined the draw",
+  "@onlineDrawDeclined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendsNow": "You're now friends"
 }

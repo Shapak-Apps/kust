@@ -62,10 +62,52 @@ class _PlayerProfileScreenState extends State<PlayerProfileScreen> {
   PlayersRepository get _repo =>
       widget.repository ?? PlayersRepository.instance;
 
+  /// Just became friends here: "You're now friends" shows a moment before
+  /// the friend button folds away.
+  bool _justFriends = false;
+  Timer? _fold;
+
   @override
   void initState() {
     super.initState();
+    _repo.friendsCache.addListener(_onCache);
+    _repo.incoming.addListener(_onCache);
     _load();
+  }
+
+  @override
+  void dispose() {
+    _repo.friendsCache.removeListener(_onCache);
+    _repo.incoming.removeListener(_onCache);
+    _fold?.cancel();
+    super.dispose();
+  }
+
+  /// They answered (or took it back) from their phone: the button follows.
+  void _onCache() {
+    final now = _friendship;
+    if (now == null || _repo.friendsCache.value == null) return;
+    final known = _repo.knownFriendship(widget.username);
+    // The cache has no requests I sent: those stay until answered.
+    _setFriendship(
+      known ?? (now == Friendship.outgoing ? now : Friendship.none),
+    );
+  }
+
+  void _setFriendship(Friendship now) {
+    if (!mounted || now == _friendship) return;
+    final became = now == Friendship.friends && _friendship != null;
+    setState(() {
+      _friendship = now;
+      _justFriends = became;
+    });
+    if (became) {
+      HapticFeedback.mediumImpact();
+      _fold?.cancel();
+      _fold = Timer(const Duration(milliseconds: 1800), () {
+        if (mounted) setState(() => _justFriends = false);
+      });
+    }
   }
 
   Future<void> _load() async {
@@ -110,8 +152,7 @@ class _PlayerProfileScreenState extends State<PlayerProfileScreen> {
     HapticFeedback.selectionClick();
     setState(() => _busy = true);
     try {
-      final now = await call();
-      if (mounted) setState(() => _friendship = now);
+      _setFriendship(await call());
       unawaited(_repo.refreshIncoming()); // the cached friends follow
     } on ApiException catch (e) {
       if (mounted) {
@@ -383,6 +424,17 @@ class _PlayerProfileScreenState extends State<PlayerProfileScreen> {
           : _say(t.onlineFriendsOnly),
     );
     final Widget? top = switch (friendship) {
+      Friendship.friends when _justFriends => Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.check_circle_rounded, color: context.k.success, size: 22),
+          const SizedBox(width: 8),
+          Text(
+            t.friendsNow,
+            style: context.k.body.copyWith(fontWeight: FontWeight.w800),
+          ),
+        ],
+      ),
       Friendship.friends => null,
       Friendship.incoming => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -428,7 +480,22 @@ class _PlayerProfileScreenState extends State<PlayerProfileScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (top != null) ...[top, const SizedBox(height: 10)],
+        // The friend button changes and folds away smoothly.
+        AnimatedSize(
+          duration: const Duration(milliseconds: 260),
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.topCenter,
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 220),
+            child: top == null
+                ? const SizedBox(width: double.infinity)
+                : Padding(
+                    key: ValueKey(friendship),
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: top,
+                  ),
+          ),
+        ),
         Row(
           children: [
             Expanded(child: message),

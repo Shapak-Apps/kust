@@ -24,6 +24,7 @@ import 'package:kust/features/game/end_text.dart';
 import 'package:kust/features/game/game_result_dialog.dart';
 import 'package:kust/features/game/time_control.dart';
 import 'package:kust/l10n/app_locale.dart';
+import 'package:kust/ui/in_app_notice.dart';
 import 'package:kust/ui/country_flag.dart';
 import 'package:kust/ui/game_clock.dart';
 import 'package:kust/ui/game_player_bar.dart';
@@ -125,6 +126,20 @@ class _OnlineGameScreenState extends ConsumerState<OnlineGameScreen> {
   /// The game as the server has it, brought onto the board.
   void _show(OnlineGame g) {
     if (!mounted) return;
+    final old = _game;
+    // A reply read before the latest change can arrive after it (a poll
+    // overtaken by the mating move, say): it is dropped rather than
+    // rewinding the board.
+    if (old != null && g.olderThan(old)) return;
+    // My draw offer gone with no move made and the game on: turned down.
+    if (old?.drawOffer == _me &&
+        g.drawOffer == null &&
+        g.active &&
+        g.moves.length == old!.moves.length) {
+      showInAppNotice(
+        InAppNotice(title: context.t.onlineDrawDeclined(g.opponentOf(_me))),
+      );
+    }
     setState(() => _game = g);
     if (_opponent == null) _loadOpponent(g.opponentOf(_me));
     if (g.pending) return;

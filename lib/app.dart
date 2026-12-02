@@ -7,6 +7,7 @@ import 'package:kust/features/achievements/achievement_toast.dart';
 import 'package:kust/core/settings.dart';
 import 'package:kust/l10n/app_locale.dart';
 import 'package:kust/theme.dart';
+import 'package:kust/ui/in_app_notice.dart';
 import 'package:kust/ui/kust_splash.dart';
 import 'package:kust/widgets/offline_bar.dart';
 
@@ -75,7 +76,11 @@ class MyApp extends StatelessWidget {
                     : SystemUiOverlayStyle.dark,
                 child: OfflineInsetHost(
                   router: router,
-                  child: KustSplash(child: AchievementToastHost(child: child!)),
+                  child: KustSplash(
+                    child: InAppNoticeHost(
+                      child: AchievementToastHost(child: child!),
+                    ),
+                  ),
                 ),
               ),
             );
