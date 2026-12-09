@@ -135,7 +135,7 @@ class GameResultScreen extends ConsumerWidget {
                             onPressed: () => onAnalysis!(game.savedGameId!),
                             tooltip: context.t.analysisTitle,
                             color: Colors.white,
-                            icon: const Icon(Icons.manage_search_rounded),
+                            icon: const Icon(Icons.query_stats_rounded),
                           ),
                         const Spacer(),
                         IconButton(

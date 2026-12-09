@@ -4404,13 +4404,13 @@ abstract class AppL10n {
   /// No description provided for @bestArrow.
   ///
   /// In en, this message translates to:
-  /// **'Best move arrow'**
+  /// **'Suggestion arrows'**
   String get bestArrow;
 
   /// No description provided for @threatArrow.
   ///
   /// In en, this message translates to:
-  /// **'Threat arrow'**
+  /// **'Threat arrows'**
   String get threatArrow;
 
   /// No description provided for @threatArrowSub.
@@ -4418,24 +4418,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'What the other side threatens'**
   String get threatArrowSub;
-
-  /// No description provided for @bookButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Book'**
-  String get bookButton;
-
-  /// No description provided for @bookMovesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Book moves'**
-  String get bookMovesTitle;
-
-  /// No description provided for @bookEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No book moves from here'**
-  String get bookEmpty;
 
   /// No description provided for @newAnalysis.
   ///
@@ -4472,6 +4454,42 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Starting position'**
   String get startingPosition;
+
+  /// No description provided for @moreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moreActions;
+
+  /// No description provided for @importGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Import games'**
+  String get importGames;
+
+  /// No description provided for @importHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recent games from chess.com or lichess, to review in Küşt.'**
+  String get importHint;
+
+  /// No description provided for @importFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find games'**
+  String get importFind;
+
+  /// No description provided for @importNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No player called {name}'**
+  String importNotFound(String name);
+
+  /// No description provided for @importNoGames.
+  ///
+  /// In en, this message translates to:
+  /// **'No standard games yet'**
+  String get importNoGames;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

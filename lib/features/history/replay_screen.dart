@@ -377,7 +377,7 @@ class _ReplayScreenState extends State<ReplayScreen> {
             trailing: [
               if (game != null)
                 KustIconButton(
-                  icon: Icons.manage_search_rounded,
+                  icon: Icons.query_stats_rounded,
                   label: context.t.analysisTitle,
                   onTap: () => context.push(
                     '/analysis?game=${Uri.encodeQueryComponent(game.id)}&ply=$_ply',

@@ -66,6 +66,11 @@ class HistoryScreen extends StatelessWidget {
             title: context.t.gameHistory,
             onBack: () =>
                 context.canPop() ? context.pop() : context.go('/play'),
+            action: (
+              Icons.download_rounded,
+              context.t.importGames,
+              () => context.push('/import'),
+            ),
           ),
           Expanded(
             child: ValueListenableBuilder(
@@ -164,7 +169,7 @@ class GameTile extends StatelessWidget {
           ),
           KustListRow(
             divider: false,
-            leading: const KustIconTile(Icons.manage_search_rounded, size: 36),
+            leading: const KustIconTile(Icons.query_stats_rounded, size: 36),
             title: Text(
               sheetContext.t.analysisOpen,
               style: sheetContext.k.rowTitle,

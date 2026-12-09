@@ -146,7 +146,12 @@ class GameHistoryStore {
     return records;
   }
 
-  GameRecord? byId(String id) => GameRecord.tryFromMap(_box.get(id));
+  /// Games brought in from chess.com or lichess to review: kept while the
+  /// app runs, never in the history, the profile or the stats.
+  final Map<String, GameRecord> imported = {};
+
+  GameRecord? byId(String id) =>
+      imported[id] ?? GameRecord.tryFromMap(_box.get(id));
 
   Future<void> add(GameRecord record) async {
     await _box.put(record.id, record.toMap());
@@ -164,7 +169,7 @@ class GameHistoryStore {
     bool analyzed = false,
   }) async {
     final record = byId(id);
-    if (record == null) return;
+    if (record == null || imported.containsKey(id)) return;
     await _box.put(id, {
       ...record.toMap(),
       'accuracy': accuracy,

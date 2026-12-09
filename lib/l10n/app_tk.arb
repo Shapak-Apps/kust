@@ -717,12 +717,9 @@
   "engineDepth": "Çuňluk {n}",
   "engineOff": "Kompýuter öçük",
   "linesCount": "Setirler",
-  "bestArrow": "Iň gowy göçümiň oky",
-  "threatArrow": "Howp oky",
+  "bestArrow": "Teklip oklary",
+  "threatArrow": "Howp oklary",
   "threatArrowSub": "Garşydaşyň howpy",
-  "bookButton": "Kitap",
-  "bookMovesTitle": "Kitap göçümleri",
-  "bookEmpty": "Bu ýerden kitap göçümi ýok",
   "newAnalysis": "Täze derňew",
   "pastePgnFen": "PGN ýa-da FEN goý",
   "pasteFailed": "Buferde PGN ýa-da FEN ýok",
@@ -730,5 +727,11 @@
   "fenCopied": "FEN göçürildi",
   "promoteLine": "Esasy setir et",
   "deleteFromHere": "Şu ýerden poz",
-  "startingPosition": "Başlangyç ýagdaý"
+  "startingPosition": "Başlangyç ýagdaý",
+  "moreActions": "Goşmaça",
+  "importGames": "Oýunlary getir",
+  "importHint": "chess.com ýa-da lichess-däki soňky oýunlaryňyz, Küşt-de seljermek üçin.",
+  "importFind": "Oýunlary tap",
+  "importNotFound": "{name} atly oýunçy ýok",
+  "importNoGames": "Entek adaty oýun ýok"
 }

@@ -2436,22 +2436,13 @@ class AppL10nEn extends AppL10n {
   String get linesCount => 'Lines';
 
   @override
-  String get bestArrow => 'Best move arrow';
+  String get bestArrow => 'Suggestion arrows';
 
   @override
-  String get threatArrow => 'Threat arrow';
+  String get threatArrow => 'Threat arrows';
 
   @override
   String get threatArrowSub => 'What the other side threatens';
-
-  @override
-  String get bookButton => 'Book';
-
-  @override
-  String get bookMovesTitle => 'Book moves';
-
-  @override
-  String get bookEmpty => 'No book moves from here';
 
   @override
   String get newAnalysis => 'New analysis';
@@ -2470,4 +2461,25 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get startingPosition => 'Starting position';
+
+  @override
+  String get moreActions => 'More';
+
+  @override
+  String get importGames => 'Import games';
+
+  @override
+  String get importHint =>
+      'Your recent games from chess.com or lichess, to review in Küşt.';
+
+  @override
+  String get importFind => 'Find games';
+
+  @override
+  String importNotFound(String name) {
+    return 'No player called $name';
+  }
+
+  @override
+  String get importNoGames => 'No standard games yet';
 }

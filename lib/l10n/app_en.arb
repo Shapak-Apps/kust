@@ -1410,12 +1410,9 @@
   },
   "engineOff": "Engine is off",
   "linesCount": "Lines",
-  "bestArrow": "Best move arrow",
-  "threatArrow": "Threat arrow",
+  "bestArrow": "Suggestion arrows",
+  "threatArrow": "Threat arrows",
   "threatArrowSub": "What the other side threatens",
-  "bookButton": "Book",
-  "bookMovesTitle": "Book moves",
-  "bookEmpty": "No book moves from here",
   "newAnalysis": "New analysis",
   "pastePgnFen": "Paste PGN or FEN",
   "pasteFailed": "No PGN or FEN on the clipboard",
@@ -1423,5 +1420,18 @@
   "fenCopied": "FEN copied",
   "promoteLine": "Make main line",
   "deleteFromHere": "Delete from here",
-  "startingPosition": "Starting position"
+  "startingPosition": "Starting position",
+  "moreActions": "More",
+  "importGames": "Import games",
+  "importHint": "Your recent games from chess.com or lichess, to review in Küşt.",
+  "importFind": "Find games",
+  "importNotFound": "No player called {name}",
+  "@importNotFound": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importNoGames": "No standard games yet"
 }

@@ -2443,22 +2443,13 @@ class AppL10nTk extends AppL10n {
   String get linesCount => 'Setirler';
 
   @override
-  String get bestArrow => 'Iň gowy göçümiň oky';
+  String get bestArrow => 'Teklip oklary';
 
   @override
-  String get threatArrow => 'Howp oky';
+  String get threatArrow => 'Howp oklary';
 
   @override
   String get threatArrowSub => 'Garşydaşyň howpy';
-
-  @override
-  String get bookButton => 'Kitap';
-
-  @override
-  String get bookMovesTitle => 'Kitap göçümleri';
-
-  @override
-  String get bookEmpty => 'Bu ýerden kitap göçümi ýok';
 
   @override
   String get newAnalysis => 'Täze derňew';
@@ -2477,4 +2468,25 @@ class AppL10nTk extends AppL10n {
 
   @override
   String get startingPosition => 'Başlangyç ýagdaý';
+
+  @override
+  String get moreActions => 'Goşmaça';
+
+  @override
+  String get importGames => 'Oýunlary getir';
+
+  @override
+  String get importHint =>
+      'chess.com ýa-da lichess-däki soňky oýunlaryňyz, Küşt-de seljermek üçin.';
+
+  @override
+  String get importFind => 'Oýunlary tap';
+
+  @override
+  String importNotFound(String name) {
+    return '$name atly oýunçy ýok';
+  }
+
+  @override
+  String get importNoGames => 'Entek adaty oýun ýok';
 }

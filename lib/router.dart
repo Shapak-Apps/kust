@@ -5,6 +5,7 @@ import 'package:kust/features/review/retry_screen.dart';
 import 'package:kust/features/review/review_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kust/features/analysis/analysis_screen.dart';
+import 'package:kust/features/history/import_screen.dart';
 
 import 'package:kust/features/achievements/achievements_screen.dart';
 import 'package:kust/core/net/auth_service.dart';
@@ -184,6 +185,10 @@ GoRouter createRouter({required bool onboardingCompleted}) {
           initialPly: int.tryParse(state.uri.queryParameters['ply'] ?? '') ?? 0,
           owner: state.uri.queryParameters['owner'],
         ),
+      ),
+      GoRoute(
+        path: '/import',
+        builder: (context, state) => const ImportScreen(),
       ),
       GoRoute(
         path: '/analysis',

@@ -2446,22 +2446,13 @@ class AppL10nRu extends AppL10n {
   String get linesCount => 'Линии';
 
   @override
-  String get bestArrow => 'Стрелка лучшего хода';
+  String get bestArrow => 'Стрелки подсказок';
 
   @override
-  String get threatArrow => 'Стрелка угрозы';
+  String get threatArrow => 'Стрелки угроз';
 
   @override
   String get threatArrowSub => 'Чем угрожает соперник';
-
-  @override
-  String get bookButton => 'Дебюты';
-
-  @override
-  String get bookMovesTitle => 'Книжные ходы';
-
-  @override
-  String get bookEmpty => 'Отсюда книжных ходов нет';
 
   @override
   String get newAnalysis => 'Новый анализ';
@@ -2480,4 +2471,25 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get startingPosition => 'Начальная позиция';
+
+  @override
+  String get moreActions => 'Ещё';
+
+  @override
+  String get importGames => 'Импорт партий';
+
+  @override
+  String get importHint =>
+      'Ваши последние партии с chess.com или lichess — для разбора в Küşt.';
+
+  @override
+  String get importFind => 'Найти партии';
+
+  @override
+  String importNotFound(String name) {
+    return 'Игрока $name нет';
+  }
+
+  @override
+  String get importNoGames => 'Пока нет обычных партий';
 }

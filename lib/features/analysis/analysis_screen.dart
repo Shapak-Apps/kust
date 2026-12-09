@@ -363,7 +363,8 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     if (mounted) _snack(done);
   }
 
-  void _openOptions() {
+  /// The bottom menu: what the engine shows.
+  void _openSettings() {
     showKustSheet<void>(
       context,
       builder: (sheet) => StatefulBuilder(
@@ -435,45 +436,6 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                   if (v) _analyse();
                 },
               ),
-              const SizedBox(height: 8),
-              for (final (icon, label, action)
-                  in <(IconData, String, VoidCallback)>[
-                    (
-                      Icons.add_rounded,
-                      t.newAnalysis,
-                      () => _replace(AnalysisTree()),
-                    ),
-                    (Icons.content_paste_rounded, t.pastePgnFen, _paste),
-                    (
-                      Icons.copy_rounded,
-                      t.copyFen,
-                      () => _copy(_tree.current.position.fen, t.fenCopied),
-                    ),
-                    (
-                      Icons.copy_all_rounded,
-                      t.copyPgn,
-                      () => _copy(_pgn, t.pgnCopied),
-                    ),
-                    (
-                      Icons.ios_share_rounded,
-                      t.exportGame,
-                      () => showExportSheet(
-                        this.context,
-                        position: _tree.current.position,
-                        flipped: _flip,
-                        pgn: _pgn,
-                      ),
-                    ),
-                  ])
-                KustListRow(
-                  divider: false,
-                  leading: KustIconTile(icon, size: 36),
-                  title: Text(label, style: context.k.rowTitle),
-                  onTap: () {
-                    Navigator.of(sheet).pop();
-                    action();
-                  },
-                ),
             ],
           );
         },
@@ -481,63 +443,57 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     );
   }
 
-  /// The theory from here: each book move and the opening it leads to.
-  void _openBook() {
-    final book = loadedOpeningBook;
-    final position = _tree.current.position;
-    final path = _tree.positionsTo(_tree.current);
-    final moves = <(NormalMove, String, Opening)>[];
-    if (book != null && isBookMove(book, path, path.length - 1)) {
-      for (final entry in position.legalMoves.entries) {
-        for (final to in entry.value.squares) {
-          final move = NormalMove(from: entry.key, to: to);
-          if (!position.isLegal(move)) continue;
-          final (after, san) = position.makeSan(move);
-          final opening = book[openingKey(after)];
-          if (opening != null) moves.add((move, san, opening));
-        }
-      }
-    }
+  /// The ⋮ menu: start over, paste, copy, import and export.
+  void _openActions() {
     showKustSheet<void>(
       context,
       builder: (sheet) {
         final t = sheet.t;
-        final k = sheet.k;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            KustSheetHeader(title: t.bookMovesTitle),
-            if (moves.isEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                child: Text(
-                  t.bookEmpty,
-                  style: k.body.copyWith(color: k.muted),
-                ),
-              ),
-            for (final (move, san, opening) in moves)
+            KustSheetHeader(title: t.analysisTitle),
+            for (final (icon, label, action)
+                in <(IconData, String, VoidCallback)>[
+                  (
+                    Icons.add_rounded,
+                    t.newAnalysis,
+                    () => _replace(AnalysisTree()),
+                  ),
+                  (Icons.content_paste_rounded, t.pastePgnFen, _paste),
+                  (
+                    Icons.copy_rounded,
+                    t.copyFen,
+                    () => _copy(_tree.current.position.fen, t.fenCopied),
+                  ),
+                  (
+                    Icons.copy_all_rounded,
+                    t.copyPgn,
+                    () => _copy(_pgn, t.pgnCopied),
+                  ),
+                  (
+                    Icons.download_rounded,
+                    t.importGames,
+                    () => context.push('/import'),
+                  ),
+                  (
+                    Icons.ios_share_rounded,
+                    t.exportGame,
+                    () => showExportSheet(
+                      context,
+                      position: _tree.current.position,
+                      flipped: _flip,
+                      pgn: _pgn,
+                    ),
+                  ),
+                ])
               KustListRow(
                 divider: false,
-                leading: Container(
-                  width: 52,
-                  height: 36,
-                  alignment: Alignment.center,
-                  decoration: squircle(10, color: k.surfaceAlt),
-                  child: Text(
-                    san,
-                    style: k.body.copyWith(fontWeight: FontWeight.w800),
-                  ),
-                ),
-                title: Text(
-                  opening.nameIn(t),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: k.rowTitle,
-                ),
-                trailing: Icon(Icons.chevron_right_rounded, color: k.muted),
+                leading: KustIconTile(icon, size: 36),
+                title: Text(label, style: sheet.k.rowTitle),
                 onTap: () {
                   Navigator.of(sheet).pop();
-                  _play(move);
+                  action();
                 },
               ),
           ],
@@ -637,9 +593,9 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                 onTap: () => setState(() => _flip = !_flip),
               ),
               KustIconButton(
-                icon: Icons.more_horiz_rounded,
-                label: t.settings,
-                onTap: _openOptions,
+                icon: Icons.more_vert_rounded,
+                label: t.moreActions,
+                onTap: _openActions,
               ),
             ],
           ),
@@ -666,7 +622,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                       builder: (context, box) {
                         // The board as big as it can be while a few rows of
                         // moves stay in sight under it.
-                        final side = (box.maxWidth - 16).clamp(
+                        final side = box.maxWidth.clamp(
                           0.0,
                           (box.maxHeight - 112).clamp(200.0, double.infinity),
                         );
@@ -730,9 +686,9 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                     child: KustActionBar(
                       actions: [
                         KustAction(
-                          icon: Icons.menu_book_rounded,
-                          label: t.bookButton,
-                          onTap: _openBook,
+                          icon: Icons.menu_rounded,
+                          label: t.settings,
+                          onTap: _openSettings,
                         ),
                         KustAction(
                           icon: _engineOn
