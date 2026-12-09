@@ -4346,6 +4346,132 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'You\'re now friends'**
   String get friendsNow;
+
+  /// No description provided for @analysisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get analysisTitle;
+
+  /// No description provided for @analysisBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis board'**
+  String get analysisBoard;
+
+  /// No description provided for @analysisOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in analysis'**
+  String get analysisOpen;
+
+  /// No description provided for @engineLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine lines'**
+  String get engineLines;
+
+  /// No description provided for @engineLinesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The engine\'s best moves and its score'**
+  String get engineLinesSub;
+
+  /// No description provided for @engineButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine'**
+  String get engineButton;
+
+  /// No description provided for @engineDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Depth {n}'**
+  String engineDepth(int n);
+
+  /// No description provided for @engineOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine is off'**
+  String get engineOff;
+
+  /// No description provided for @linesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines'**
+  String get linesCount;
+
+  /// No description provided for @bestArrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Best move arrow'**
+  String get bestArrow;
+
+  /// No description provided for @threatArrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Threat arrow'**
+  String get threatArrow;
+
+  /// No description provided for @threatArrowSub.
+  ///
+  /// In en, this message translates to:
+  /// **'What the other side threatens'**
+  String get threatArrowSub;
+
+  /// No description provided for @bookButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get bookButton;
+
+  /// No description provided for @bookMovesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book moves'**
+  String get bookMovesTitle;
+
+  /// No description provided for @bookEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No book moves from here'**
+  String get bookEmpty;
+
+  /// No description provided for @newAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'New analysis'**
+  String get newAnalysis;
+
+  /// No description provided for @pastePgnFen.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste PGN or FEN'**
+  String get pastePgnFen;
+
+  /// No description provided for @pasteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No PGN or FEN on the clipboard'**
+  String get pasteFailed;
+
+  /// No description provided for @promoteLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Make main line'**
+  String get promoteLine;
+
+  /// No description provided for @deleteFromHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete from here'**
+  String get deleteFromHere;
+
+  /// No description provided for @startingPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting position'**
+  String get startingPosition;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

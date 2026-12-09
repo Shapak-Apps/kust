@@ -2412,4 +2412,69 @@ class AppL10nTk extends AppL10n {
 
   @override
   String get friendsNow => 'Indi siz dost';
+
+  @override
+  String get analysisTitle => 'Derňew';
+
+  @override
+  String get analysisBoard => 'Derňew tagtasy';
+
+  @override
+  String get analysisOpen => 'Derňewde aç';
+
+  @override
+  String get engineLines => 'Kompýuteriň setirleri';
+
+  @override
+  String get engineLinesSub => 'Kompýuteriň iň gowy göçümleri we bahasy';
+
+  @override
+  String get engineButton => 'Kompýuter';
+
+  @override
+  String engineDepth(int n) {
+    return 'Çuňluk $n';
+  }
+
+  @override
+  String get engineOff => 'Kompýuter öçük';
+
+  @override
+  String get linesCount => 'Setirler';
+
+  @override
+  String get bestArrow => 'Iň gowy göçümiň oky';
+
+  @override
+  String get threatArrow => 'Howp oky';
+
+  @override
+  String get threatArrowSub => 'Garşydaşyň howpy';
+
+  @override
+  String get bookButton => 'Kitap';
+
+  @override
+  String get bookMovesTitle => 'Kitap göçümleri';
+
+  @override
+  String get bookEmpty => 'Bu ýerden kitap göçümi ýok';
+
+  @override
+  String get newAnalysis => 'Täze derňew';
+
+  @override
+  String get pastePgnFen => 'PGN ýa-da FEN goý';
+
+  @override
+  String get pasteFailed => 'Buferde PGN ýa-da FEN ýok';
+
+  @override
+  String get promoteLine => 'Esasy setir et';
+
+  @override
+  String get deleteFromHere => 'Şu ýerden poz';
+
+  @override
+  String get startingPosition => 'Başlangyç ýagdaý';
 }

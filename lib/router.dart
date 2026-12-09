@@ -4,6 +4,7 @@ import 'package:kust/features/learn/lesson_screen.dart';
 import 'package:kust/features/review/retry_screen.dart';
 import 'package:kust/features/review/review_screen.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kust/features/analysis/analysis_screen.dart';
 
 import 'package:kust/features/achievements/achievements_screen.dart';
 import 'package:kust/core/net/auth_service.dart';
@@ -182,6 +183,15 @@ GoRouter createRouter({required bool onboardingCompleted}) {
           record: state.extra is GameRecord ? state.extra as GameRecord : null,
           initialPly: int.tryParse(state.uri.queryParameters['ply'] ?? '') ?? 0,
           owner: state.uri.queryParameters['owner'],
+        ),
+      ),
+      GoRoute(
+        path: '/analysis',
+        builder: (context, state) => AnalysisScreen(
+          gameId: state.uri.queryParameters['game'],
+          // Another player's game comes with it; mine is read from the phone.
+          record: state.extra is GameRecord ? state.extra as GameRecord : null,
+          initialPly: int.tryParse(state.uri.queryParameters['ply'] ?? '') ?? 0,
         ),
       ),
       GoRoute(

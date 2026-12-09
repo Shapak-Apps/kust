@@ -335,6 +335,11 @@ class _PlayScreenState extends State<PlayScreen> {
                 ),
                 trailing: [
                   KustIconButton(
+                    icon: Icons.manage_search_rounded,
+                    label: context.t.analysisBoard,
+                    onTap: () => context.push('/analysis'),
+                  ),
+                  KustIconButton(
                     icon: Icons.tune_rounded,
                     label: context.t.settings,
                     onTap: () => showSettingsSheet(context),

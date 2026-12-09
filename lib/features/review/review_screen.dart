@@ -146,6 +146,17 @@ class _ReviewScreenState extends State<ReviewScreen> {
               onTap: () =>
                   context.canPop() ? context.pop() : context.go('/play'),
             ),
+            trailing: [
+              if (game != null)
+                KustIconButton(
+                  icon: Icons.manage_search_rounded,
+                  label: context.t.analysisTitle,
+                  onTap: () => context.push(
+                    '/analysis?game=${Uri.encodeQueryComponent(game.id)}',
+                    extra: game,
+                  ),
+                ),
+            ],
           ),
           Expanded(child: _body(context, game)),
         ],
