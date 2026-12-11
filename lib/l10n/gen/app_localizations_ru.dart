@@ -2415,4 +2415,81 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get friendsNow => 'Теперь вы друзья';
+
+  @override
+  String get analysisTitle => 'Анализ';
+
+  @override
+  String get analysisBoard => 'Доска анализа';
+
+  @override
+  String get analysisOpen => 'Открыть в анализе';
+
+  @override
+  String get engineLines => 'Линии движка';
+
+  @override
+  String get engineLinesSub => 'Лучшие ходы движка и оценка';
+
+  @override
+  String get engineButton => 'Движок';
+
+  @override
+  String engineDepth(int n) {
+    return 'Глубина $n';
+  }
+
+  @override
+  String get engineOff => 'Движок выключен';
+
+  @override
+  String get linesCount => 'Линии';
+
+  @override
+  String get bestArrow => 'Стрелки подсказок';
+
+  @override
+  String get threatArrow => 'Стрелки угроз';
+
+  @override
+  String get threatArrowSub => 'Чем угрожает соперник';
+
+  @override
+  String get newAnalysis => 'Новый анализ';
+
+  @override
+  String get pastePgnFen => 'Вставить PGN или FEN';
+
+  @override
+  String get pasteFailed => 'В буфере нет PGN или FEN';
+
+  @override
+  String get promoteLine => 'Сделать основной';
+
+  @override
+  String get deleteFromHere => 'Удалить отсюда';
+
+  @override
+  String get startingPosition => 'Начальная позиция';
+
+  @override
+  String get moreActions => 'Ещё';
+
+  @override
+  String get importGames => 'Импорт партий';
+
+  @override
+  String get importHint =>
+      'Ваши последние партии с chess.com или lichess — для разбора в Küşt.';
+
+  @override
+  String get importFind => 'Найти партии';
+
+  @override
+  String importNotFound(String name) {
+    return 'Игрока $name нет';
+  }
+
+  @override
+  String get importNoGames => 'Пока нет обычных партий';
 }

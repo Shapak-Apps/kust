@@ -2405,4 +2405,81 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get friendsNow => 'You\'re now friends';
+
+  @override
+  String get analysisTitle => 'Analysis';
+
+  @override
+  String get analysisBoard => 'Analysis board';
+
+  @override
+  String get analysisOpen => 'Open in analysis';
+
+  @override
+  String get engineLines => 'Engine lines';
+
+  @override
+  String get engineLinesSub => 'The engine\'s best moves and its score';
+
+  @override
+  String get engineButton => 'Engine';
+
+  @override
+  String engineDepth(int n) {
+    return 'Depth $n';
+  }
+
+  @override
+  String get engineOff => 'Engine is off';
+
+  @override
+  String get linesCount => 'Lines';
+
+  @override
+  String get bestArrow => 'Suggestion arrows';
+
+  @override
+  String get threatArrow => 'Threat arrows';
+
+  @override
+  String get threatArrowSub => 'What the other side threatens';
+
+  @override
+  String get newAnalysis => 'New analysis';
+
+  @override
+  String get pastePgnFen => 'Paste PGN or FEN';
+
+  @override
+  String get pasteFailed => 'No PGN or FEN on the clipboard';
+
+  @override
+  String get promoteLine => 'Make main line';
+
+  @override
+  String get deleteFromHere => 'Delete from here';
+
+  @override
+  String get startingPosition => 'Starting position';
+
+  @override
+  String get moreActions => 'More';
+
+  @override
+  String get importGames => 'Import games';
+
+  @override
+  String get importHint =>
+      'Your recent games from chess.com or lichess, to review in Küşt.';
+
+  @override
+  String get importFind => 'Find games';
+
+  @override
+  String importNotFound(String name) {
+    return 'No player called $name';
+  }
+
+  @override
+  String get importNoGames => 'No standard games yet';
 }

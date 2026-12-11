@@ -2412,4 +2412,81 @@ class AppL10nTk extends AppL10n {
 
   @override
   String get friendsNow => 'Indi siz dost';
+
+  @override
+  String get analysisTitle => 'Derňew';
+
+  @override
+  String get analysisBoard => 'Derňew tagtasy';
+
+  @override
+  String get analysisOpen => 'Derňewde aç';
+
+  @override
+  String get engineLines => 'Kompýuteriň setirleri';
+
+  @override
+  String get engineLinesSub => 'Kompýuteriň iň gowy göçümleri we bahasy';
+
+  @override
+  String get engineButton => 'Kompýuter';
+
+  @override
+  String engineDepth(int n) {
+    return 'Çuňluk $n';
+  }
+
+  @override
+  String get engineOff => 'Kompýuter öçük';
+
+  @override
+  String get linesCount => 'Setirler';
+
+  @override
+  String get bestArrow => 'Teklip oklary';
+
+  @override
+  String get threatArrow => 'Howp oklary';
+
+  @override
+  String get threatArrowSub => 'Garşydaşyň howpy';
+
+  @override
+  String get newAnalysis => 'Täze derňew';
+
+  @override
+  String get pastePgnFen => 'PGN ýa-da FEN goý';
+
+  @override
+  String get pasteFailed => 'Buferde PGN ýa-da FEN ýok';
+
+  @override
+  String get promoteLine => 'Esasy setir et';
+
+  @override
+  String get deleteFromHere => 'Şu ýerden poz';
+
+  @override
+  String get startingPosition => 'Başlangyç ýagdaý';
+
+  @override
+  String get moreActions => 'Goşmaça';
+
+  @override
+  String get importGames => 'Oýunlary getir';
+
+  @override
+  String get importHint =>
+      'chess.com ýa-da lichess-däki soňky oýunlaryňyz, Küşt-de seljermek üçin.';
+
+  @override
+  String get importFind => 'Oýunlary tap';
+
+  @override
+  String importNotFound(String name) {
+    return '$name atly oýunçy ýok';
+  }
+
+  @override
+  String get importNoGames => 'Entek adaty oýun ýok';
 }

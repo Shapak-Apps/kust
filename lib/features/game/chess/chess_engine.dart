@@ -73,6 +73,41 @@ class MoveAnalysis {
   final int? secondBestCp;
 }
 
+/// One of the engine's best lines: its score (White's point of view), the
+/// moves (UCI, as the engine writes them) and how deep it looked.
+class EngineLine {
+  const EngineLine({
+    required this.score,
+    required this.moves,
+    required this.depth,
+  });
+
+  final EvalScore score;
+  final List<String> moves;
+  final int depth;
+
+  static final RegExp _depthRe = RegExp(r' depth (\d+)');
+  static final RegExp _pvRe = RegExp(r' pv (.+)$');
+
+  /// The line in an engine `info` [line], or null when it has no score or
+  /// moves.
+  static EngineLine? parse(String? line, {required bool whiteToMove}) {
+    if (line == null) return null;
+    final score = ChessEngine._scoreRe.firstMatch(line);
+    final pv = _pvRe.firstMatch(line);
+    if (score == null || pv == null) return null;
+    final value = int.parse(score.group(2)!);
+    final white = whiteToMove ? value : -value;
+    return EngineLine(
+      score: score.group(1) == 'mate'
+          ? EvalScore(mate: white)
+          : EvalScore(cp: white),
+      moves: pv.group(1)!.trim().split(RegExp(r'\s+')),
+      depth: int.tryParse(_depthRe.firstMatch(line)?.group(1) ?? '') ?? 0,
+    );
+  }
+}
+
 class _Scored {
   const _Scored(this.uci, this.cp);
 
@@ -403,6 +438,45 @@ class ChessEngine {
             playedCp: playedCp,
             secondBestCp: secondBestCp,
           );
+        }),
+      );
+    });
+  }
+
+  bool _linesRunning = false;
+
+  /// Ends the analysis board's search early, when it is the one running:
+  /// never a move's rating or a bot's move, which would be cut short.
+  void stopLines() {
+    if (_linesRunning) stopThinking();
+  }
+
+  /// The best [lines] lines of [fen], whole, for the analysis board. The
+  /// search stops at [depth] or [thinkTime], whichever comes first.
+  Future<List<EngineLine>> engineLines(
+    String fen, {
+    required int lines,
+    required int depth,
+    required Duration thinkTime,
+    bool Function()? isStale,
+  }) {
+    return _run<List<EngineLine>>(() async {
+      if (isStale != null && isStale()) return const [];
+      if (!_ready) await start();
+      return _atFullStrength<List<EngineLine>>(
+        () => _gate.retrying(() async {
+          _linesRunning = true;
+          final List<_Scored> top;
+          try {
+            top = await _searchTop(fen, thinkTime, lines, depth: depth);
+          } finally {
+            _linesRunning = false;
+          }
+          final white = fen.split(' ')[1] == 'w';
+          return [
+            for (var i = 1; i <= top.length; i++)
+              ?EngineLine.parse(_scoreLines[i], whiteToMove: white),
+          ];
         }),
       );
     });

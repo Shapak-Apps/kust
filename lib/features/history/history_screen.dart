@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:kust/core/net/account.dart';
@@ -65,6 +66,11 @@ class HistoryScreen extends StatelessWidget {
             title: context.t.gameHistory,
             onBack: () =>
                 context.canPop() ? context.pop() : context.go('/play'),
+            action: (
+              Icons.download_rounded,
+              context.t.importGames,
+              () => context.push('/import'),
+            ),
           ),
           Expanded(
             child: ValueListenableBuilder(
@@ -147,6 +153,56 @@ class GameTile extends StatelessWidget {
   /// Someone else's game: it opens for watching and can't be deleted.
   final bool readOnly;
 
+  /// A long press: open the game on the analysis board, or delete it.
+  void _actions(BuildContext context) {
+    HapticFeedback.selectionClick();
+    showKustSheet<void>(
+      context,
+      builder: (sheetContext) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          KustSheetHeader(
+            title: game.isLocal
+                ? sheetContext.t.passAndPlay
+                : game.botName ?? 'Bot',
+            subtitle: describeResult(game, sheetContext.t),
+          ),
+          KustListRow(
+            divider: false,
+            leading: const KustIconTile(Icons.query_stats_rounded, size: 36),
+            title: Text(
+              sheetContext.t.analysisOpen,
+              style: sheetContext.k.rowTitle,
+            ),
+            onTap: () {
+              Navigator.of(sheetContext).pop();
+              context.push(
+                '/analysis?game=${Uri.encodeQueryComponent(game.id)}',
+                extra: game,
+              );
+            },
+          ),
+          if (!readOnly)
+            KustListRow(
+              divider: false,
+              leading: const KustIconTile(
+                Icons.delete_outline_rounded,
+                size: 36,
+              ),
+              title: Text(
+                sheetContext.t.delete,
+                style: sheetContext.k.rowTitle,
+              ),
+              onTap: () {
+                Navigator.of(sheetContext).pop();
+                _confirmDelete(context);
+              },
+            ),
+        ],
+      ),
+    );
+  }
+
   void _confirmDelete(BuildContext context) {
     showKustSheet<void>(
       context,
@@ -198,7 +254,7 @@ class GameTile extends StatelessWidget {
               : '/history/${game.id}?owner=${Uri.encodeQueryComponent(owner!)}',
           extra: readOnly ? game : null,
         ),
-        onLongPress: readOnly ? null : () => _confirmDelete(context),
+        onLongPress: () => _actions(context),
         leading: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

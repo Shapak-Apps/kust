@@ -213,6 +213,10 @@ class _OnlineGameScreenState extends ConsumerState<OnlineGameScreen> {
             Navigator.of(dialogContext).pop();
             context.push('/review/$id');
           },
+          onAnalysis: (id) {
+            Navigator.of(dialogContext).pop();
+            context.push('/analysis?game=$id');
+          },
           onRematch: () {
             Navigator.of(dialogContext).pop();
             _rematch(g);

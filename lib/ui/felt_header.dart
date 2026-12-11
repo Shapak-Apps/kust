@@ -10,12 +10,15 @@ import 'package:kust/l10n/app_locale.dart';
 /// The green felt title bar of the Puzzles and History tabs: a large cream
 /// title on the carpet's felt green, with a faint line under it.
 class FeltHeader extends StatelessWidget {
-  const FeltHeader({super.key, required this.title, this.onBack});
+  const FeltHeader({super.key, required this.title, this.onBack, this.action});
 
   final String title;
 
   /// Shows a back arrow before the title when given.
   final VoidCallback? onBack;
+
+  /// An icon button at the end, in cream: its icon, name and tap.
+  final (IconData, String, VoidCallback)? action;
 
   /// The felt green, a shade darker in dark mode.
   static Color colorOf(BuildContext context) =>
@@ -93,6 +96,31 @@ class FeltHeader extends StatelessWidget {
                           ),
                         ),
                       ),
+                      if (action case (final icon, final name, final onTap))
+                        Tooltip(
+                          message: name,
+                          excludeFromSemantics: true,
+                          child: Semantics(
+                            button: true,
+                            label: name,
+                            excludeSemantics: true,
+                            child: Pressable(
+                              onTap: onTap,
+                              scale: 0.88,
+                              child: SizedBox(
+                                width: 40,
+                                height: 30,
+                                child: Center(
+                                  child: BoldIcon(
+                                    icon,
+                                    size: 26,
+                                    color: LoomColors.cream,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ),
