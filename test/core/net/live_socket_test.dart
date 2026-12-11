@@ -27,12 +27,17 @@ class _Server {
         final msg = jsonDecode(raw as String) as Map<String, dynamic>;
         server.received.add(msg);
         if (msg['type'] == 'auth' && server.answerHello) {
-          socket.add(
-            jsonEncode({
-              'type': 'hello',
-              'data': {'users': server.users},
-            }),
-          );
+          // The app may have dropped this link already (a silent server).
+          try {
+            socket.add(
+              jsonEncode({
+                'type': 'hello',
+                'data': {'users': server.users},
+              }),
+            );
+          } on StateError {
+            // closed
+          }
         }
         if (msg['type'] == 'ping' && server.answerPing) {
           // The app pings right after hello: the test may have closed
