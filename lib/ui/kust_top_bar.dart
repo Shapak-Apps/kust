@@ -222,8 +222,17 @@ class KustIconButton extends StatelessWidget {
   /// on inside a [KustTopBar] and off elsewhere.
   final bool? plain;
 
+  /// A long press names the button, as its label for screen readers does.
   @override
   Widget build(BuildContext context) {
+    final button = _button(context);
+    final name = label;
+    return name == null
+        ? button
+        : Tooltip(message: name, excludeFromSemantics: true, child: button);
+  }
+
+  Widget _button(BuildContext context) {
     final k = context.k;
     final enabled = onTap != null;
     if (plain ?? _InTopBar.of(context)) {

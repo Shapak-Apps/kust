@@ -309,6 +309,10 @@ class _GameScreenState extends ConsumerState<GameScreen>
           Navigator.of(dialogContext).pop();
           context.push('/review/$id');
         },
+        onAnalysis: (id) {
+          Navigator.of(dialogContext).pop();
+          context.push('/analysis?game=$id');
+        },
         onRematch: () {
           Navigator.of(dialogContext).pop();
           final controller = ref.read(chessControllerProvider.notifier);

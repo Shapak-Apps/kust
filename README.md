@@ -6,6 +6,18 @@ Küşt means chess in Turkmen. It is an open-source chess app for Android and iO
 
 It is also a case study: one author's ideas and system design, built with AI. The author decides what the app should be and how its parts fit together. The AI writes the code, the tests and, occasionally, a confident mistake that the author catches. Every change goes through an issue, a branch and a pull request. We are as surprised as you are that it works.
 
+## A last word from the author
+
+This is where I stop. Küşt was a chess app made in Turkmen, for people like me, and I put everything I had into it: bots with a personality, lessons, puzzles woven into a carpet, online games with friends, chat, game review, an analysis board and importing games from chess.com and lichess. I did my best.
+
+I have decided to move on to other things instead of polishing this one forever. The project is no longer maintained: no new features, no fixes, no answers to issues. The last release is version 6.7.1.
+
+**Everything here is free to use.** Take the code, the ideas, the design, the translations, the puzzles. Learn from it, fork it, ship your own app from it. A mention of where it came from would be nice, but that is up to you. The only conditions are the licences below, which come from the parts Küşt is built on.
+
+Thank you to everyone who played, tested, sent screenshots of bugs and argued about Turkmen words with me. Sag boluň.
+
+— Merdan
+
 ## What it does
 
 - **Bots with a personality.** Nine opponents from 400 to 2000 Elo. They run on Stockfish, weakened like a person would be: clean openings, shaky middlegames, calm endgames, and no blunders from 1000 up. They think for a human amount of time and talk back.
@@ -16,7 +28,9 @@ It is also a case study: one author's ideas and system design, built with AI. Th
 - **History and replay.** Every game is saved. Step through it with evaluation and best-move arrows, run an analysis, export it as PNG, FEN or PGN.
 - **The small things.** Drag and drop, premoves, castling on the rook, four piece sets, sounds and haptics, achievements, a rating that moves.
 - **Three languages.** English, Russian and Turkmen. The app follows the phone, and a Turkish phone gets Turkmen.
-- **Dark, portrait, offline.** No account, no server. Your games stay on your phone.
+- **Online with friends.** Accounts, friends, live games with clocks, chat and in-app notifications.
+- **Analysis board and import.** Engine lines, variations, threat arrows, and your chess.com or lichess games brought in for review.
+- **Dark, portrait, works offline.** Everything except online play works without an account or a connection.
 
 ## How it is built
 
@@ -75,20 +89,9 @@ flutter run --dart-define-from-file=env/dev.json
 
 Texts live in `lib/l10n/app_en.arb`, `app_ru.arb` and `app_tk.arb`. Turkmen strings that need a native speaker's eye are listed in `l10n/REVIEW_tk.md`.
 
-## Roadmap
+## Working on it
 
-Done: bots, pass and play, clocks, hints, undo, premoves, ratings, evaluation bar, five puzzle levels, daily puzzle, achievements, history and replay, analysis, move feedback, export, three languages.
-
-Next:
-- [ ] Online play with accounts and friends
-- [ ] More puzzle levels and themes
-- [ ] Opening and endgame insights
-- [ ] Explanations for critical moves
-- [ ] Training built from your own mistakes
-
-## Contributing
-
-Fork, branch, change, open a pull request. Format and test first:
+The project is not maintained, so pull requests here will not be reviewed. Fork it and make it yours. Format and test first:
 
 ```bash
 dart format .
@@ -99,4 +102,4 @@ Chess has more edge cases than it looks. Changes to chess logic should come with
 
 ## License
 
-GNU General Public License v3.0, see [LICENSE](LICENSE). Küşt uses [Stockfish](https://stockfishchess.org/) and [dartchess](https://pub.dev/packages/dartchess), both GPL-3.0, and [Flutter](https://flutter.dev/). Follow the licence and attribution terms of each.
+Free to use under the GNU General Public License v3.0, see [LICENSE](LICENSE). The GPL comes from Stockfish: an app that ships it must stay open source. Küşt uses [Stockfish](https://stockfishchess.org/) and [dartchess](https://pub.dev/packages/dartchess), both GPL-3.0, and [Flutter](https://flutter.dev/). Follow the licence and attribution terms of each.

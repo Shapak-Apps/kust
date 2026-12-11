@@ -377,6 +377,15 @@ class _ReplayScreenState extends State<ReplayScreen> {
             trailing: [
               if (game != null)
                 KustIconButton(
+                  icon: Icons.query_stats_rounded,
+                  label: context.t.analysisTitle,
+                  onTap: () => context.push(
+                    '/analysis?game=${Uri.encodeQueryComponent(game.id)}&ply=$_ply',
+                    extra: game,
+                  ),
+                ),
+              if (game != null)
+                KustIconButton(
                   icon: Icons.ios_share_rounded,
                   label: context.t.exportGame,
                   onTap: () => showExportSheet(

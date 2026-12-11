@@ -1393,5 +1393,45 @@
       }
     }
   },
-  "friendsNow": "You're now friends"
+  "friendsNow": "You're now friends",
+  "analysisTitle": "Analysis",
+  "analysisBoard": "Analysis board",
+  "analysisOpen": "Open in analysis",
+  "engineLines": "Engine lines",
+  "engineLinesSub": "The engine's best moves and its score",
+  "engineButton": "Engine",
+  "engineDepth": "Depth {n}",
+  "@engineDepth": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "engineOff": "Engine is off",
+  "linesCount": "Lines",
+  "bestArrow": "Suggestion arrows",
+  "threatArrow": "Threat arrows",
+  "threatArrowSub": "What the other side threatens",
+  "newAnalysis": "New analysis",
+  "pastePgnFen": "Paste PGN or FEN",
+  "pasteFailed": "No PGN or FEN on the clipboard",
+  "copyFen": "Copy FEN",
+  "fenCopied": "FEN copied",
+  "promoteLine": "Make main line",
+  "deleteFromHere": "Delete from here",
+  "startingPosition": "Starting position",
+  "moreActions": "More",
+  "importGames": "Import games",
+  "importHint": "Your recent games from chess.com or lichess, to review in Küşt.",
+  "importFind": "Find games",
+  "importNotFound": "No player called {name}",
+  "@importNotFound": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importNoGames": "No standard games yet"
 }

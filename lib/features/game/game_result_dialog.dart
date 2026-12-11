@@ -63,6 +63,7 @@ class GameResultScreen extends ConsumerWidget {
     this.onShare,
     this.botQuote,
     this.onReview,
+    this.onAnalysis,
   });
 
   final String title;
@@ -73,6 +74,9 @@ class GameResultScreen extends ConsumerWidget {
 
   /// Opens the review of the game; given with the saved game's id.
   final void Function(String gameId)? onReview;
+
+  /// Opens the game on the analysis board; given with the saved game's id.
+  final void Function(String gameId)? onAnalysis;
 
   /// What the opponent says about the game, with its portrait.
   final ({String name, String image, String text})? botQuote;
@@ -125,6 +129,13 @@ class GameResultScreen extends ConsumerWidget {
                             tooltip: context.t.exportGame,
                             color: Colors.white,
                             icon: const Icon(Icons.ios_share_rounded),
+                          ),
+                        if (onAnalysis != null && game.savedGameId != null)
+                          IconButton(
+                            onPressed: () => onAnalysis!(game.savedGameId!),
+                            tooltip: context.t.analysisTitle,
+                            color: Colors.white,
+                            icon: const Icon(Icons.query_stats_rounded),
                           ),
                         const Spacer(),
                         IconButton(
