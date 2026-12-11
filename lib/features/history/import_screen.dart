@@ -66,6 +66,8 @@ class _ImportScreenState extends State<ImportScreen> {
     if (!mounted) return;
     setState(() {
       _site = site;
+      _search++; // a search still running was for the other site
+      _loading = false;
       _games = null;
       _error = null;
       _name.text = prefs.getString(_prefUser(site)) ?? '';
